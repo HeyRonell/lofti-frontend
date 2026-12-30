@@ -24,62 +24,164 @@ const colors = {
 // The photo buttons. A product belongs to the first type with a word that is in its name.
 // To add your own, copy a line and change it. The category must match a name in the database.
 const productTypes = [
-    { name: "Outerwear", category: "Tops", photo: "denim-jacket.jpg", words: ["jacket", "coat", "parka", "vest", "blazer"] },
+    { name: "Outerwear", category: "Tops", photo: "denim-jacket.jpg", words: ["jacket", "coat", "parka", "vest", "blazer", "bomber"] },
     { name: "Hoodies & sweaters", category: "Tops", photo: "champion-hoodie.jpg", words: ["hoodie", "sweater", "sweatshirt", "cardigan", "fleece"] },
     { name: "T-shirts & tanks", category: "Tops", photo: "white-tshirt.jpg", words: ["t-shirt", "tee", "tank", "crop top"] },
     { name: "Shirts & blouses", category: "Tops", photo: "blouse.jpg", words: ["shirt", "blouse", "polo"] },
     { name: "Dresses & rompers", category: "Tops", photo: "floral-dress.jpg", words: ["dress", "romper"] },
     { name: "Jeans", category: "Bottoms", photo: "high-waist-jeans.jpg", words: ["jean"] },
-    { name: "Shorts", category: "Bottoms", photo: "athletic-shorts.jpg", words: ["short"] },
+    { name: "Shorts", category: "Bottoms", photo: "shorts-button.jpg", words: ["short"] },
     { name: "Skirts", category: "Bottoms", photo: "maxi-skirt.jpg", words: ["skirt"] },
-    { name: "Pants", category: "Bottoms", photo: "track-pants.jpg", words: ["pant", "sweatpant", "chino", "legging", "jogger"] },
+    { name: "Pants", category: "Bottoms", photo: "track-pants.jpg", words: ["pant", "sweatpant", "trouser", "chino", "legging", "jogger"] },
     { name: "Boots", category: "Shoes", photo: "hiking-boots.jpg", words: ["boot"] },
     { name: "Sandals", category: "Shoes", photo: "flip-flops.jpg", words: ["sandal", "flip flop", "slide"] },
     { name: "Dress shoes & flats", category: "Shoes", photo: "dress-shoes-cutout.jpg", words: ["dress shoe", "loafer", "flat", "heel"] },
     { name: "Sneakers", category: "Shoes", photo: "skate-shoes.jpg", words: ["sneaker", "running", "basketball", "skateboard", "slip-on", "reebok"] }
 ];
 
-// The wide picture for each tab. The name on the left must match the tab.
+// The wide pictures for each tab. The name on the left must match the tab.
+// The first picture shows first, and the arrows go through the rest.
 // product: shows that product's price, straight from the database
 // type: the photo button to open when someone clicks the hero button
 // lightText: true for white words, for dark or bright pictures
 const heroes = {
-    "All clothing": {
-        photo: "hero-all.jpg",
-        alt: "Five friends in sweatshirts, t-shirts and jeans",
-        title: "Everyday clothes, made to mix",
-        line: "Hoodies, denim and sneakers you can wear on repeat.",
-        button: "Shop all clothing"
-    },
-    Tops: {
-        photo: "hero-tops.jpg",
-        alt: "Woman in sunglasses and a white puffer jacket",
-        title: "Puffer Jacket",
-        line: "Warm quilted jacket with a high collar.",
-        product: "Puffer Jacket",
-        type: "Outerwear",
-        button: "Shop outerwear"
-    },
-    Bottoms: {
-        photo: "hero-bottoms.jpg",
-        alt: "Man in light blue wide-leg jeans sitting on an orange box",
-        title: "Wide-Leg Jeans",
-        line: "Light wash denim with a wide leg.",
-        product: "Wide-Leg Jeans",
-        type: "Jeans",
-        button: "Shop jeans"
-    },
-    Shoes: {
-        photo: "hero-shoes.jpg",
-        alt: "Red running shoe on a red background",
-        title: "Running Shoes",
-        line: "Lightweight knit, ready for every mile.",
-        product: "Running Shoes",
-        type: "Sneakers",
-        button: "Shop sneakers",
-        lightText: true
-    }
+    "All clothing": [
+        {
+            photo: "hero-all.jpg",
+            alt: "Five friends in sweatshirts, t-shirts and jeans",
+            title: "Everyday clothes, made to mix",
+            line: "Hoodies, denim and sneakers you can wear on repeat.",
+            button: "Shop all clothing"
+        }
+    ],
+    Tops: [
+        {
+            photo: "hero-tops.jpg",
+            alt: "Woman in sunglasses and a white puffer jacket",
+            title: "Puffer Jacket",
+            line: "Warm quilted jacket with a high collar.",
+            product: "Puffer Jacket",
+            type: "Outerwear",
+            button: "Shop outerwear"
+        },
+        {
+            photo: "hero-sweaters.jpg",
+            alt: "Man in a black crewneck sweatshirt",
+            title: "Crewneck Sweatshirt",
+            line: "Heavyweight crewneck with a clean, plain front.",
+            product: "Crewneck Sweatshirt",
+            type: "Hoodies & sweaters",
+            button: "Shop hoodies and sweaters"
+        },
+        {
+            photo: "hero-hoodies.jpg",
+            alt: "Woman in a green graphic hoodie sitting on a white chair",
+            title: "Graphic Hoodie",
+            line: "Heavyweight hoodie with an illustrated print.",
+            product: "Graphic Hoodie",
+            type: "Hoodies & sweaters",
+            button: "Shop hoodies and sweaters"
+        },
+        {
+            photo: "hero-shirts.jpg",
+            alt: "Woman in a white off-shoulder blouse",
+            title: "Off-Shoulder Blouse",
+            line: "Ruffled blouse with full sleeves.",
+            product: "Off-Shoulder Blouse",
+            type: "Shirts & blouses",
+            button: "Shop shirts and blouses",
+            lightText: true
+        },
+        {
+            photo: "hero-dresses.jpg",
+            alt: "Woman in a long black satin dress",
+            title: "Satin Slip Dress",
+            line: "Long satin dress with a side slit.",
+            product: "Satin Slip Dress",
+            type: "Dresses & rompers",
+            button: "Shop dresses and rompers"
+        }
+    ],
+    Bottoms: [
+        {
+            photo: "hero-bottoms.jpg",
+            alt: "Man in light blue wide-leg jeans sitting on an orange box",
+            title: "Wide-Leg Jeans",
+            line: "Light wash denim with a wide leg.",
+            product: "Wide-Leg Jeans",
+            type: "Jeans",
+            button: "Shop jeans"
+        },
+        {
+            photo: "hero-pants.jpg",
+            alt: "Woman in navy wide-leg dress pants and a white blouse",
+            title: "Wide-Leg Dress Pants",
+            line: "High-waisted trousers with a flowing leg.",
+            product: "Wide-Leg Dress Pants",
+            type: "Pants",
+            button: "Shop pants"
+        },
+        {
+            photo: "hero-shorts.jpg",
+            alt: "Man and woman in matching pink shorts",
+            title: "Athletic Shorts",
+            line: "Lightweight shorts for working out.",
+            product: "Athletic Shorts",
+            type: "Shorts",
+            button: "Shop shorts"
+        },
+        {
+            photo: "hero-skirts.jpg",
+            alt: "Woman on a stool in a spotted midi skirt",
+            title: "Printed Midi Skirt",
+            line: "Flowing midi skirt with a spotted print.",
+            product: "Printed Midi Skirt",
+            type: "Skirts",
+            button: "Shop skirts"
+        }
+    ],
+    Shoes: [
+        {
+            photo: "hero-shoes.jpg",
+            alt: "Red running shoe on a red background",
+            title: "Running Shoes",
+            line: "Lightweight knit, ready for every mile.",
+            product: "Running Shoes",
+            type: "Sneakers",
+            button: "Shop sneakers",
+            lightText: true
+        },
+        {
+            photo: "hero-boots.jpg",
+            alt: "Woman in black combat boots and a white blazer",
+            title: "Combat Boots",
+            line: "Military-style lace-up boots.",
+            product: "Combat Boots",
+            type: "Boots",
+            button: "Shop boots"
+        },
+        {
+            photo: "hero-sandals.jpg",
+            alt: "Man kicking one foot up in black sandals",
+            title: "Sandals and slides",
+            line: "Easy pairs for warm days.",
+            type: "Sandals",
+            button: "Shop sandals"
+        },
+        {
+            photo: "hero-dress-shoes.jpg",
+            alt: "Black pointed heels",
+            title: "Pointed Heels",
+            line: "Classic patent dress heels.",
+            product: "Pointed Heels",
+            type: "Dress shoes & flats",
+            button: "Shop dress shoes and flats"
+        }
+    ]
 };
+
+// which picture is showing (0 is the first one)
+let heroIndex = 0;
 
 // product prices by name, filled in by loadHeroPrices()
 const heroPrices = {};
@@ -98,14 +200,19 @@ function getType(product)
     });
 }
 
-// shows the wide picture for one tab, or hides it if that tab doesn't have one
-function showHero(tabName)
+// shows one wide picture for a tab, or hides it if that tab doesn't have any
+function showHero(tabName, index = 0)
 {
     const section = document.getElementById('hero');
-    const hero = heroes[tabName];
+    const slides = heroes[tabName];
 
-    section.classList.toggle('hidden', !hero);
-    if(!hero) return;
+    section.classList.toggle('hidden', !slides);
+    if(!slides) return;
+
+    // going past either end wraps around to the other end
+    heroIndex = (index + slides.length) % slides.length;
+    const hero = slides[heroIndex];
+    showHeroControls(slides);
 
     section.dataset.tab = tabName;
     section.classList.toggle('light-text', hero.lightText === true);
@@ -117,6 +224,7 @@ function showHero(tabName)
         photo.src = `images/${hero.photo}`;
     }
     photo.alt = hero.alt;
+    photo.onclick = () => openHero(hero);
 
     document.getElementById('hero-title').innerText = hero.title;
     document.getElementById('hero-line').innerText = hero.line;
@@ -127,6 +235,63 @@ function showHero(tabName)
     const button = document.getElementById('hero-button');
     button.innerText = hero.button;
     button.onclick = () => openHero(hero);
+}
+
+// moves to the next picture (1) or the one before (-1)
+function moveHero(step)
+{
+    showHero(document.getElementById('hero').dataset.tab, heroIndex + step);
+}
+
+// makes one dot for each picture, and hides the controls if there is only one
+function showHeroControls(slides)
+{
+    document.getElementById('hero-controls').classList.toggle('hidden', slides.length < 2);
+
+    const dots = document.getElementById('hero-dots');
+
+    // only rebuild the dots for a new tab, so the keyboard keeps its place
+    if(dots.children.length !== slides.length || dots.firstElementChild.title !== slides[0].title)
+    {
+        dots.innerHTML = "";
+
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('button');
+            dot.type = "button";
+            dot.title = slide.title;
+            dot.setAttribute('aria-label', `Show ${slide.title}`);
+            dot.addEventListener('click', () => moveHero(index - heroIndex));
+            dots.appendChild(dot);
+
+            // load the pictures early, so they are ready when someone clicks
+            new Image().src = `images/${slide.photo}`;
+        });
+    }
+
+    markChosen('hero-dots', dots.children[heroIndex]);
+}
+
+// on phones, swiping sideways changes the picture
+let swipeStart = null;
+
+function startSwipe(event)
+{
+    swipeStart = event.touches[0];
+}
+
+function endSwipe(event)
+{
+    if(!swipeStart) return;
+
+    const x = event.changedTouches[0].clientX - swipeStart.clientX;
+    const y = event.changedTouches[0].clientY - swipeStart.clientY;
+    swipeStart = null;
+
+    // ignore small movements, and scrolling up or down
+    if(Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 2 && !document.getElementById('hero-controls').classList.contains('hidden'))
+    {
+        moveHero(x < 0 ? 1 : -1);
+    }
 }
 
 // leaves a copy of the old picture on top, then fades it away to show the new one
@@ -161,7 +326,7 @@ function loadHeroPrices()
 
             // skip this if someone already left the shop page
             const section = document.getElementById('hero');
-            if(section && !productService.searchText) showHero(section.dataset.tab);
+            if(section && !productService.searchText) showHero(section.dataset.tab, heroIndex);
         })
         .catch(() => {});   // no prices is fine, the picture still shows
 }

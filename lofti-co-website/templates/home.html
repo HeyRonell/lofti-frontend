@@ -4,14 +4,24 @@
         <button type="button" value="0" aria-pressed="true" onclick="setCategory(this)">All clothing</button>
     </div>
 
-    <!-- the wide picture; showHero() in filter.js fills it in for each tab -->
-    <section id="hero">
+    <!-- the wide pictures; showHero() in filter.js fills this in for each tab -->
+    <section id="hero" aria-label="Featured clothing" ontouchstart="startSwipe(event)" ontouchend="endSwipe(event)">
         <img id="hero-photo" src="images/hero-all.jpg" alt="">
-        <div class="hero-text">
+        <div class="hero-text" aria-live="polite">
             <h2 id="hero-title"></h2>
             <p id="hero-line"></p>
             <p id="hero-price"></p>
             <button type="button" id="hero-button" class="btn btn-main"></button>
+        </div>
+        <!-- the arrows, with a dot for each picture -->
+        <div id="hero-controls" class="hidden">
+            <button type="button" class="hero-arrow" onclick="moveHero(-1)" aria-label="Previous picture">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div id="hero-dots"></div>
+            <button type="button" class="hero-arrow" onclick="moveHero(1)" aria-label="Next picture">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
         </div>
     </section>
 
