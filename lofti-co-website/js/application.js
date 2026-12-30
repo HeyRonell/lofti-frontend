@@ -1,0 +1,133 @@
+
+function showLoginForm()
+{
+    templateBuilder.build('login-form', {}, 'login', () => {
+        document.getElementById("username").focus();
+    });
+}
+
+function hideModalForm()
+{
+    templateBuilder.clear('login');
+}
+
+function login()
+{
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    userService.login(username, password);
+    hideModalForm()
+}
+
+function showImageDetailForm(product, imageUrl)
+{
+    const imageDetail = {
+        name: product,
+        imageUrl: imageUrl
+    };
+
+    templateBuilder.build('image-detail',imageDetail,'login')
+}
+
+function loadHome()
+{
+    // start fresh, so the filters on screen always match the products
+    productService.clearFilters();
+
+    templateBuilder.build('home', {}, 'main', () => {
+        loadColors();
+        productService.search();
+        categoryService.getAllCategories(loadCategories);
+    });
+
+    window.scrollTo(0, 0);
+}
+
+function editProfile()
+{
+    profileService.loadProfile();
+}
+
+function saveProfile()
+{
+    const firstName = document.getElementById("firstName").value;
+    const lastName = document.getElementById("lastName").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const address = document.getElementById("address").value;
+    const city = document.getElementById("city").value;
+    const state = document.getElementById("state").value;
+    const zip = document.getElementById("zip").value;
+
+    const profile = {
+        firstName,
+        lastName,
+        phone,
+        email,
+        address,
+        city,
+        state,
+        zip
+    };
+
+    profileService.updateProfile(profile);
+}
+
+function showCart()
+{
+    cartService.loadCartPage();
+}
+
+function setCategory(control)
+{
+    markChosen('category-list', control);
+    document.getElementById("results-title").innerText = control.innerText;
+
+    productService.addCategoryFilter(control.value);
+    productService.search();
+}
+
+function setSubcategory(control)
+{
+    // clicking the chosen color again turns it off
+    const alreadyChosen = control.getAttribute('aria-pressed') === "true";
+
+    markChosen('color-list', alreadyChosen ? null : control);
+    document.getElementById("color-name").innerText = alreadyChosen ? "Any" : control.value;
+
+    productService.addSubcategoryFilter(alreadyChosen ? "" : control.value);
+    productService.search();
+}
+
+// updates the number while the slider is moving
+function showPrice(control)
+{
+    document.getElementById(`${control.id}-display`).innerText = control.value;
+}
+
+function setMinPrice(control)
+{
+    showPrice(control);
+    productService.addMinPriceFilter(control.value);
+    productService.search();
+}
+
+function setMaxPrice(control)
+{
+    showPrice(control);
+
+    // all the way to the right means "no maximum"
+    const value = control.value !== control.max ? control.value : "";
+    productService.addMaxPriceFilter(value);
+    productService.search();
+}
+
+document.addEventListener('keydown', event => {
+    if(event.key === "Escape") hideModalForm();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    loadHome();
+});

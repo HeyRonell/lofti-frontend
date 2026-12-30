@@ -1,0 +1,16 @@
+{{#products}}
+<article class="product">
+    <button type="button" class="photo" onclick="showImageDetailForm(this.firstElementChild.alt, this.firstElementChild.src)">
+        <img src="images/products/{{imageUrl}}" alt="{{name}}" loading="lazy">
+    </button>
+    <div class="product-title">
+        <h3>{{name}}</h3>
+        <span class="price">${{displayPrice}}</span>
+    </div>
+    <p class="color">{{subCategory}}</p>
+    <p class="description">{{description}}</p>
+    <div class="add-button">
+        <button type="button" class="btn btn-main" onclick="cartService.addToCart({{productId}})">Add to cart</button>
+    </div>
+</article>
+{{/products}}

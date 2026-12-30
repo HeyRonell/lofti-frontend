@@ -1,0 +1,23 @@
+{{#loggedin}}
+<a href="#" class="wordmark" onclick="loadHome();return false;">Lofti <span>Co.</span></a>
+<nav id="links">
+    <a href="#" onclick="loadHome();return false;">Shop</a>
+    <a href="#" onclick="editProfile();return false;">Profile</a>
+</nav>
+<div class="account">
+    <span class="username">Hi, {{username}}</span>
+    <a href="#" onclick="userService.logout();return false;">Log out</a>
+    <button type="button" class="cart" onclick="showCart()">
+        Cart <span id="cart-items">0</span>
+    </button>
+</div>
+{{/loggedin}}
+{{#loggedout}}
+<a href="#" class="wordmark" onclick="loadHome();return false;">Lofti <span>Co.</span></a>
+<nav id="links">
+    <a href="#" onclick="loadHome();return false;">Shop</a>
+</nav>
+<div class="account">
+    <a href="#" onclick="showLoginForm();return false;">Log in</a>
+</div>
+{{/loggedout}}
