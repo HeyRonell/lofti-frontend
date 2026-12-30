@@ -114,11 +114,11 @@ const heroes = {
             button: "Shop jeans"
         },
         {
-            photo: "hero-pants.jpg",
-            alt: "Woman in navy wide-leg dress pants and a white blouse",
-            title: "Wide-Leg Dress Pants",
-            line: "High-waisted trousers with a flowing leg.",
-            product: "Wide-Leg Dress Pants",
+            photo: "hero-cargo-pants.jpg",
+            alt: "Person in sunglasses, a printed shirt and dark cargo pants",
+            title: "Slouchy Cargo Pants",
+            line: "Relaxed cargos with big side pockets.",
+            product: "Slouchy Cargo Pants",
             type: "Pants",
             button: "Shop pants"
         },
@@ -132,11 +132,11 @@ const heroes = {
             button: "Shop shorts"
         },
         {
-            photo: "hero-skirts.jpg",
-            alt: "Woman on a stool in a spotted midi skirt",
-            title: "Printed Midi Skirt",
-            line: "Flowing midi skirt with a spotted print.",
-            product: "Printed Midi Skirt",
+            photo: "hero-mini-skirt.jpg",
+            alt: "Woman in a white shirt and a black mini skirt",
+            title: "Side-Slit Mini Skirt",
+            line: "Fitted mini skirt with a small side slit.",
+            product: "Side-Slit Mini Skirt",
             type: "Skirts",
             button: "Shop skirts"
         }
