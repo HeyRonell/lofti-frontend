@@ -34,7 +34,10 @@ class ProfileService
         const url = `${config.baseUrl}/profile`;
 
         axios.put(url, profile)
-             .then(() => {
+             .then(response => {
+                 // the greeting at the top uses the first name
+                 userService.setFirstName(response.data.firstName);
+
                  const data = {
                      message: "Profile saved."
                  };

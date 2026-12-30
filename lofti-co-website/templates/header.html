@@ -12,7 +12,8 @@
     <div id="suggestions" class="hidden"></div>
 </form>
 <div class="account">
-    <span class="username">Hi, {{username}}</span>
+    <!-- filled in by showGreeting() in user-service.js -->
+    <span class="username" id="greeting"></span>
     <a href="#" onclick="userService.logout();return false;">Log out</a>
     <button type="button" class="cart" onclick="showCart()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>

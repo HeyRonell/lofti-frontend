@@ -111,7 +111,11 @@ function showHero(tabName)
     section.classList.toggle('light-text', hero.lightText === true);
 
     const photo = document.getElementById('hero-photo');
-    photo.src = `images/${hero.photo}`;
+    if(photo.getAttribute('src') !== `images/${hero.photo}`)
+    {
+        fadeOldHero(photo);
+        photo.src = `images/${hero.photo}`;
+    }
     photo.alt = hero.alt;
 
     document.getElementById('hero-title').innerText = hero.title;
@@ -123,6 +127,29 @@ function showHero(tabName)
     const button = document.getElementById('hero-button');
     button.innerText = hero.button;
     button.onclick = () => openHero(hero);
+}
+
+// leaves a copy of the old picture on top, then fades it away to show the new one
+function fadeOldHero(photo)
+{
+    // clicking quickly could leave an older copy behind
+    document.querySelector('.hero-old')?.remove();
+
+    const old = document.createElement('img');
+    old.src = photo.src;
+    old.alt = "";
+    old.className = "hero-old";
+    old.style.height = `${photo.offsetHeight}px`;
+    old.style.objectPosition = getComputedStyle(photo).objectPosition;
+    old.addEventListener('animationend', () => old.remove());
+    photo.after(old);
+
+    // wait for the new picture to load, so there is never a blank space
+    const start = () => old.classList.add('fade-out');
+    photo.addEventListener('load', start, { once: true });
+    photo.addEventListener('error', start, { once: true });
+
+    playAnimation(document.querySelector('.hero-text'), 'rise');
 }
 
 // gets the prices from the API, then shows the one for the tab that is open

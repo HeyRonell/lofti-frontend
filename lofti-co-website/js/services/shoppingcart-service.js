@@ -23,6 +23,7 @@ class ShoppingCartService {
                 this.setCart(response.data)
 
                 this.updateCartDisplay()
+                playAnimation(document.getElementById("cart-items"), "pop");
                 this.confirmAdded(button);
 
             })

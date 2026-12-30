@@ -164,7 +164,14 @@ header a:not(.wordmark):hover { box-shadow: inset 0 -2px var(--black); }
 #results-count { white-space: nowrap; }
 #suggestions .see-all { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-.username { color: var(--muted); }
+.username
+{
+    max-width: 180px;
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;    /* very long names end in ... */
+    white-space: nowrap;
+}
 
 header .cart
 {

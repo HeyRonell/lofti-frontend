@@ -91,8 +91,45 @@ class UserService {
 
         templateBuilder.build('header', user, 'header-user', () => {
             showSearchText();   // keep the search in the box after logging in
+            this.showGreeting();
             if(callback) callback();
         });
+    }
+
+    // gets the first name from the profile, for the greeting at the top
+    loadFirstName()
+    {
+        if(!this.isLoggedIn()) return;
+
+        const token = this.currentUser.token;
+
+        axios.get(`${config.baseUrl}/profile`)
+            .then(response => response.data.firstName)
+            .catch(() => "")    // no profile is fine, the username shows instead
+            .then(firstName => {
+                // skip this if they logged out while it was loading
+                if(this.currentUser.token === token) this.setFirstName(firstName);
+            });
+    }
+
+    // remembers the first name and shows it
+    setFirstName(firstName)
+    {
+        this.currentUser.firstName = (firstName ?? "").trim();
+        localStorage.setItem('user', JSON.stringify(this.currentUser));
+        this.showGreeting();
+    }
+
+    // shows "Hi, George", or the username if the profile has no first name
+    showGreeting()
+    {
+        const greeting = document.getElementById('greeting');
+        const firstName = this.currentUser.firstName;
+
+        // undefined means the name is still loading, so wait for it
+        if(!greeting || firstName === undefined) return;
+
+        greeting.innerText = `Hi, ${firstName || this.getUserName()}`;
     }
 
     // POST /register (the site has no sign-up form yet)
@@ -136,6 +173,7 @@ class UserService {
 
                 // load the cart after the header is on the page, so its count has somewhere to go
                 this.setHeaderLogin(() => cartService.loadCart());
+                this.loadFirstName();
                 productService.enableButtons();
             })
             .catch(error => {
@@ -166,4 +204,5 @@ class UserService {
 document.addEventListener('DOMContentLoaded', () => {
     userService = new UserService();
     userService.setHeaderLogin(() => cartService.updateCartDisplay());
+    userService.loadFirstName();
 });

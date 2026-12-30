@@ -172,6 +172,16 @@ function setMaxPrice(control)
     productService.search();
 }
 
+// plays an animation from animations.css, starting over if it's already playing
+function playAnimation(element, className)
+{
+    if(!element) return;
+
+    element.classList.remove(className);
+    void element.offsetWidth;       // makes the browser notice it was removed
+    element.classList.add(className);
+}
+
 // pressing Escape closes any pop-up
 document.addEventListener('keydown', event => {
     if(event.key === "Escape") hideModalForm();
