@@ -1,0 +1,26 @@
+<div id="sign-up-form" class="modal">
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="sign-up-title">
+    <!-- a real form, so pressing Enter creates the account -->
+    <form class="modal-content" onsubmit="signUp();return false;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sign-up-title">Create an account</h2>
+        <button type="button" class="btn-close" onclick="hideModalForm()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label for="new-username">Username</label>
+        <input type="text" class="form-control" id="new-username" maxlength="50" autocomplete="username" required>
+        <label for="new-password">Password</label>
+        <input type="password" class="form-control" id="new-password" maxlength="72" autocomplete="new-password" oninput="checkPasswords()" required>
+        <label for="confirm-password">Confirm password</label>
+        <input type="password" class="form-control" id="confirm-password" maxlength="72" autocomplete="new-password" oninput="checkPasswords()" required>
+        <!-- filled in by checkPasswords() and signUp() in application.js -->
+        <p id="sign-up-message" aria-live="polite"></p>
+        <p>Already have an account? <button type="button" class="btn btn-quiet" onclick="showLoginForm()">Log in</button></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-quiet" onclick="hideModalForm()">Cancel</button>
+        <button type="submit" class="btn btn-main" id="sign-up-button">Create account</button>
+      </div>
+    </form>
+  </div>
+</div>

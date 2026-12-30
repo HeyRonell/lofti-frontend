@@ -208,16 +208,16 @@ class ShoppingCartService {
         {
             this.addElement(shipping, "h2", "", "Shipping to");
             this.addElement(shipping, "p", "", this.formatAddress(this.profile));
-            this.addButton(shipping, "btn btn-quiet", "Change address", () => editProfile());
+            this.addButton(shipping, "btn btn-quiet", "Change address", () => editProfile(true));
 
             const placeOrder = this.addButton(actions, "btn btn-main", "Place order", () => this.checkout(placeOrder));
         }
         else
         {
             this.addElement(shipping, "h2", "", "Where should we send it?");
-            this.addElement(shipping, "p", "", "Add your full address to your profile, then come back to place your order.");
+            this.addElement(shipping, "p", "", "Add your full address to your profile, then you can place your order.");
 
-            this.addButton(actions, "btn btn-main", "Add address", () => editProfile());
+            this.addButton(actions, "btn btn-main", "Add address", () => editProfile(true));
         }
 
         this.addButton(actions, "btn btn-quiet", "Clear cart", () => this.clearCart());
@@ -295,12 +295,19 @@ class ShoppingCartService {
             });
     }
 
+    // makes a random 11-digit number, like 13101976324, just for show
+    // the real order ID is saved in the database
+    makeOrderNumber()
+    {
+        return Math.floor(10000000000 + Math.random() * 90000000000);
+    }
+
     // builds the "Order placed" page
     loadOrderPage(order, purchased)
     {
         const contentDiv = this.startPage("Order placed");
 
-        this.addElement(contentDiv, "p", "order-number", `Your order number is ${order.orderId}.`);
+        this.addElement(contentDiv, "p", "order-number", `Your order number is #${this.makeOrderNumber()}.`);
 
         const list = this.addElement(contentDiv, "div", "cart-items-list");
         purchased.items.forEach(item => {

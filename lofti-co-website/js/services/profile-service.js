@@ -4,14 +4,23 @@ let profileService;
 
 class ProfileService
 {
+    // true if the profile was opened from the cart, so saving goes back there
+    fromCart = false;
+
     // GET /profile, then fills in the form
-    loadProfile()
+    loadProfile(fromCart)
     {
+        this.fromCart = fromCart;
         const url = `${config.baseUrl}/profile`;
 
         axios.get(url)
              .then(response => {
-                 templateBuilder.build("profile", {}, "main", () => {
+                 const options = {
+                     fromCart: fromCart,
+                     saveText: fromCart ? "Save and return to cart" : "Save profile"
+                 };
+
+                 templateBuilder.build("profile", options, "main", () => {
                      // set the values here so names like O'Brien show correctly
                      document.querySelectorAll("#content input").forEach(input => {
                          input.value = response.data[input.id] ?? "";
@@ -43,6 +52,9 @@ class ProfileService
                  };
 
                  templateBuilder.append("message", data, "errors")
+
+                 // back to the cart to finish the order
+                 if(this.fromCart) cartService.openCart();
              })
              .catch(error => {
                  const data = {

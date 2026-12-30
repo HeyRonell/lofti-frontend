@@ -10,6 +10,7 @@ It's part of my solo capstone project for Year Up United's Software Career Pathw
 
 ## What you can do
 
+- **Create an account** or log in
 - **Browse** featured items for each category, or open a category to see everything in it
 - **Shop by type** with photo buttons for 13 types of clothing, like outerwear, jeans and boots
 - **Search** by name, color or type, with suggestions as you type
@@ -40,13 +41,15 @@ It works on phones, tablets and computers. The small animations turn off for peo
 2. Clone this repository and open it in IntelliJ.
 3. Open the `lofti-co-website` folder, right-click `index.html` and choose **Open In > Browser**.
 
-You can log in with one of the sample accounts. The password for all of them is `password`.
+You can create your own account, or log in with one of the sample accounts. The password for all of them is `password`.
 
 | Username | Role |
 |---|---|
 | `george` | Shopper, with items already in the cart |
 | `user` | Shopper |
-| `admin` | Admin |
+| `admin` | Admin, but the website looks the same as it does for a shopper |
+
+The website doesn't have admin pages yet. The [API](https://github.com/HeyRonell/Lofti-CC) already lets admins manage products and categories, which you can try in Insomnia or Swagger.
 
 If the products don't load, check that the API is running at `http://localhost:8080`. If yours uses a different address, change it in `js/config.js`.
 

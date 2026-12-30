@@ -780,6 +780,15 @@ main { flex: 1; }
 .btn-close { opacity: 1; filter: brightness(0); }
 .modal-body { padding: 0 24px; }
 .modal-body .form-control { margin-bottom: 16px; }
+.modal-body p { margin: 0; }
+.modal-body p .btn-quiet { padding-left: 4px; }
+
+/* the message under the passwords; the space is saved so the form doesn't jump */
+#sign-up-message { min-height: 1.5em; margin-bottom: 12px; font-weight: 700; }
+#sign-up-message.is-error { color: var(--red); }
+
+/* the link at the top of the profile when it was opened from the cart */
+.back { margin-bottom: 16px; padding-left: 0; }
 
 #product-image
 {

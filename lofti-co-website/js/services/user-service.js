@@ -132,29 +132,18 @@ class UserService {
         greeting.innerText = `Hi, ${firstName || this.getUserName()}`;
     }
 
-    // POST /register (the site has no sign-up form yet)
-    register (username, password, confirm)
+    // POST /register, always as a shopper; signUp() in application.js shows the result
+    register(username, password)
     {
         const url = `${config.baseUrl}/register`;
         const register = {
             username: username,
             password: password,
-            confirmPassword: confirm,
-            role: 'USER'
+            confirmPassword: password,
+            role: 'ROLE_USER'
         };
 
-        axios.post(url, register)
-             .then(response => {
-                 console.log(response.data)
-             })
-            .catch(error => {
-
-                const data = {
-                    error: "User registration failed."
-                };
-
-                templateBuilder.append("error", data, "errors")
-            });
+        return axios.post(url, register);
     }
 
     // POST /login, then loads the cart

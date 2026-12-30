@@ -1,5 +1,6 @@
 <!-- the values are filled in by loadProfile() in profile-service.js -->
 <form id="content" class="content-form profile" onsubmit="saveProfile();return false;">
+  {{#fromCart}}<button type="button" class="btn btn-quiet back" onclick="showCart()">Back to cart</button>{{/fromCart}}
   <h1>Your profile</h1>
   <div class="fields">
     <div class="half"><label for="firstName">First name</label>
@@ -19,5 +20,5 @@
     <div class="quarter"><label for="zip">Zip</label>
       <input type="text" class="form-control" id="zip" maxlength="20"></div>
   </div>
-  <button type="submit" class="btn btn-main">Save profile</button>
+  <button type="submit" class="btn btn-main">{{saveText}}</button>
 </form>

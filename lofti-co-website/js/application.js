@@ -14,6 +14,78 @@ function hideModalForm()
     templateBuilder.clear('login');
 }
 
+// opens the sign-up pop-up
+function showSignUpForm()
+{
+    templateBuilder.build('sign-up-form', {}, 'login', () => {
+        document.getElementById("new-username").focus();
+    });
+}
+
+// shows a message inside the sign-up form
+function showSignUpMessage(text, isError)
+{
+    const message = document.getElementById("sign-up-message");
+    message.innerText = text;
+    message.classList.toggle("is-error", isError);
+}
+
+// compares the two passwords while typing; true if they match
+function checkPasswords()
+{
+    const password = document.getElementById("new-password").value;
+    const confirm = document.getElementById("confirm-password").value;
+    const match = password === confirm;
+
+    // say nothing until they start typing the second one
+    if(confirm === "") showSignUpMessage("", false);
+    else showSignUpMessage(match ? "Passwords match." : "Passwords don't match.", !match);
+
+    return match;
+}
+
+// reads the sign-up form, creates the account, then logs in
+function signUp()
+{
+    const username = document.getElementById("new-username").value.trim();
+    const password = document.getElementById("new-password").value;
+    const button = document.getElementById("sign-up-button");
+
+    // stop here if the passwords are different
+    if(!checkPasswords())
+    {
+        document.getElementById("confirm-password").focus();
+        return;
+    }
+
+    // a username can't be only spaces
+    if(username === "")
+    {
+        showSignUpMessage("Enter a username.", true);
+        return;
+    }
+
+    // stops a double click from sending the form twice
+    button.disabled = true;
+
+    userService.register(username, password)
+        .then(() => {
+            hideModalForm();
+            userService.login(username, password);
+            templateBuilder.append("message", { message: "Account created. You're logged in." }, "errors");
+        })
+        .catch(error => {
+            // they may have closed the form while waiting
+            if(!document.getElementById("sign-up-form")) return;
+
+            button.disabled = false;
+
+            // the API answers 400 when the username already exists
+            const taken = error.response?.status === 400;
+            showSignUpMessage(taken ? "That username is taken. Try another one." : "Your account wasn't created. Try again.", true);
+        });
+}
+
 // reads the login form and tries to log in
 function login()
 {
@@ -60,9 +132,9 @@ function loadHome(searchText)
 }
 
 // shows the profile page
-function editProfile()
+function editProfile(fromCart = false)
 {
-    profileService.loadProfile();
+    profileService.loadProfile(fromCart);
 }
 
 // reads the profile form and saves it
