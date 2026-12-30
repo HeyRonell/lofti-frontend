@@ -1,7 +1,10 @@
+// Loads an HTML file from the templates folder and puts it on the page.
+
 let templateBuilder = {};
 
 class TemplateBuilder
 {
+    // fills in a template and replaces what is inside target; callback runs afterward
     build(templateName, value, target, callback)
     {
         axios.get(`templates/${templateName}.html`)
@@ -21,11 +24,13 @@ class TemplateBuilder
             })
     }
 
+    // empties part of the page
     clear(target)
     {
         document.getElementById(target).innerHTML = "";
     }
 
+    // adds a template without removing what is there; messages disappear after 3 seconds
     append(templateName, value, target)
     {
         axios.get(`templates/${templateName}.html`)
@@ -53,6 +58,7 @@ class TemplateBuilder
              })
     }
 
+    // turns HTML text into a real page element
     createElementFromHTML(htmlString)
     {
         const div = document.createElement('div');
@@ -64,6 +70,7 @@ class TemplateBuilder
 
 }
 
+// create the template builder when the page loads
 document.addEventListener('DOMContentLoaded', () => {
     templateBuilder = new TemplateBuilder();
 });

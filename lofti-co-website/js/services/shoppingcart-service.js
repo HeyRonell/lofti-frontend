@@ -1,7 +1,10 @@
+// Everything for the cart and checkout.
+
 let cartService;
 
 class ShoppingCartService {
 
+    // a copy of the cart from the API
     cart = {
         items:[],
         total:0
@@ -10,12 +13,12 @@ class ShoppingCartService {
     // where the order will be sent, loaded from the user's profile
     profile = {};
 
+    // POST /cart/products/{id}
     addToCart(productId)
     {
         const url = `${config.baseUrl}/cart/products/${productId}`;
-        // const headers = userService.getHeaders();
 
-        axios.post(url, {})// ,{headers})
+        axios.post(url, {})
             .then(response => {
                 this.setCart(response.data)
 
@@ -32,6 +35,7 @@ class ShoppingCartService {
             })
     }
 
+    // saves the cart that the API sent back
     setCart(data)
     {
         this.cart = {
@@ -46,6 +50,7 @@ class ShoppingCartService {
         }
     }
 
+    // GET /cart, only to update the number at the top
     loadCart()
     {
 
@@ -89,6 +94,7 @@ class ShoppingCartService {
             });
     }
 
+    // builds the cart page, or the empty message
     loadCartPage()
     {
         const contentDiv = this.startPage("Your cart");
@@ -145,7 +151,7 @@ class ShoppingCartService {
         return details;
     }
 
-    // the minus and plus buttons
+    // the minus, plus and remove buttons
     buildQuantity(item, parent)
     {
         const id = item.product.productId;
@@ -162,6 +168,9 @@ class ShoppingCartService {
         const plus = this.addButton(controls, "", "+", () => this.updateQuantity(id, item.quantity + 1, plus.id));
         plus.id = `plus-${id}`;
         plus.setAttribute("aria-label", `One more ${name}`);
+
+        const remove = this.addButton(parent, "btn btn-quiet remove", "Remove", () => this.removeFromCart(id));
+        remove.setAttribute("aria-label", `Remove ${name}`);
     }
 
     buildTotal(parent, total)
@@ -196,6 +205,7 @@ class ShoppingCartService {
         this.addButton(actions, "btn btn-quiet", "Clear cart", () => this.clearCart());
     }
 
+    // checks that the address is complete
     hasAddress()
     {
         const { address, city, state, zip } = this.profile;
@@ -204,11 +214,13 @@ class ShoppingCartService {
         return [address, city, state, zip].every(part => part && part.trim() !== "");
     }
 
+    // puts the address on one line
     formatAddress(place)
     {
         return `${place.address}, ${place.city}, ${place.state} ${place.zip}`;
     }
 
+    // PUT /cart/products/{id} with the new quantity
     updateQuantity(productId, quantity, buttonId)
     {
         const url = `${config.baseUrl}/cart/products/${productId}`;
@@ -227,6 +239,24 @@ class ShoppingCartService {
             });
     }
 
+    // takes one product out of the cart, whatever its quantity
+    removeFromCart(productId)
+    {
+        const url = `${config.baseUrl}/cart/products/${productId}`;
+
+        axios.delete(url)
+            .then(response => {
+                // the API sends back the updated cart, so show that
+                this.setCart(response.data);
+                this.updateCartDisplay();
+                this.loadCartPage();
+            })
+            .catch(error => {
+                this.showError("That item wasn't removed. Try again.");
+            });
+    }
+
+    // POST /orders, then shows the order page
     checkout(button)
     {
         // stops a double click from sending the order twice
@@ -247,6 +277,7 @@ class ShoppingCartService {
             });
     }
 
+    // builds the "Order placed" page
     loadOrderPage(order, purchased)
     {
         const contentDiv = this.startPage("Order placed");
@@ -270,6 +301,7 @@ class ShoppingCartService {
         window.scrollTo(0, 0);
     }
 
+    // shows a red message in the corner
     showError(message)
     {
         templateBuilder.append("error", { error: message }, "errors");
@@ -285,6 +317,7 @@ class ShoppingCartService {
         return element;
     }
 
+    // same as addElement, but for a button; onClick runs when it is clicked
     addButton(parent, classes, text, onClick)
     {
         const button = this.addElement(parent, "button", classes, text);
@@ -293,6 +326,7 @@ class ShoppingCartService {
         return button;
     }
 
+    // DELETE /cart, then shows the empty cart
     clearCart()
     {
 
@@ -325,6 +359,7 @@ class ShoppingCartService {
              })
     }
 
+    // updates the cart number in the top bar
     updateCartDisplay()
     {
         try {
@@ -344,6 +379,7 @@ class ShoppingCartService {
 
 
 
+// create the service when the page loads, and get the cart if logged in
 document.addEventListener('DOMContentLoaded', () => {
     cartService = new ShoppingCartService();
 

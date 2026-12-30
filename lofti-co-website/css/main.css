@@ -389,6 +389,8 @@ main { flex: 1; }
 .quantity button:hover:enabled { background: var(--photo); }
 .quantity button:disabled { color: #a9a9b3; cursor: default; }
 
+.remove { margin: 12px 0 0 8px; vertical-align: top; }
+
 .shipping { margin-top: 36px; }
 .shipping h2 { font-size: 1.125rem; margin-bottom: 4px; }
 .shipping .btn { padding-left: 0; }

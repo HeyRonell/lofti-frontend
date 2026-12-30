@@ -1,14 +1,18 @@
+// Handles logging in and out, and remembers who is logged in.
 
 let userService;
 
 class UserService {
+    // the logged-in user (empty if nobody is)
     currentUser = {};
 
+    // runs once, when the service is created
     constructor()
     {
         this.loadUser();
     }
 
+    // the login token in the format the API expects
     getHeader()
     {
         if(this.currentUser.token) {
@@ -20,6 +24,7 @@ class UserService {
         return {};
     }
 
+    // remembers the user in the browser, so a refresh keeps them logged in
     saveUser(user)
     {
         this.currentUser = {
@@ -31,6 +36,7 @@ class UserService {
         localStorage.setItem('user', JSON.stringify(this.currentUser));
     }
 
+    // gets the remembered user back, if there is one
     loadUser()
     {
         const user = localStorage.getItem('user');
@@ -41,6 +47,7 @@ class UserService {
         }
     }
 
+    // same as getHeader(), but also says we are sending JSON
     getHeaders()
     {
         const headers = {
@@ -55,21 +62,25 @@ class UserService {
         return headers;
     }
 
+    // the username, or blank if logged out
     getUserName()
     {
         return this.isLoggedIn() ? this.currentUser.username : '';
     }
 
+    // true if we have a login token
     isLoggedIn()
     {
         return this.currentUser.token !== undefined;
     }
 
+    // the whole user object
     getCurrentUser()
     {
         return this.currentUser;
     }
 
+    // rebuilds the black bar at the top for a logged-in or logged-out user
     setHeaderLogin(callback)
     {
         const user = {
@@ -81,6 +92,7 @@ class UserService {
         templateBuilder.build('header', user, 'header-user', callback);
     }
 
+    // POST /register (the site has no sign-up form yet)
     register (username, password, confirm)
     {
         const url = `${config.baseUrl}/register`;
@@ -105,6 +117,7 @@ class UserService {
             });
     }
 
+    // POST /login, then loads the cart
     login (username, password)
     {
         const url = `${config.baseUrl}/login`;
@@ -131,6 +144,7 @@ class UserService {
             })
     }
 
+    // forgets the user and goes back to the shop
     logout()
     {
         localStorage.removeItem('user');
@@ -145,6 +159,7 @@ class UserService {
 
 }
 
+// create the service and show the top bar when the page loads
 document.addEventListener('DOMContentLoaded', () => {
     userService = new UserService();
     userService.setHeaderLogin(() => cartService.updateCartDisplay());

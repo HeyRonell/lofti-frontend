@@ -1,7 +1,10 @@
+// Loads and saves the profile.
+
 let profileService;
 
 class ProfileService
 {
+    // GET /profile, then fills in the form
     loadProfile()
     {
         const url = `${config.baseUrl}/profile`;
@@ -24,6 +27,7 @@ class ProfileService
              })
     }
 
+    // PUT /profile, then shows a message
     updateProfile(profile)
     {
 
@@ -47,6 +51,7 @@ class ProfileService
     }
 }
 
+// create the service when the page loads
 document.addEventListener("DOMContentLoaded", () => {
    profileService = new ProfileService();
 });

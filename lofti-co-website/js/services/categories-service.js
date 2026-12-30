@@ -1,8 +1,11 @@
+// Gets the categories from the API.
+
 let categoryService;
 
 class CategoryService {
 
 
+    // GET /categories, then passes the list to callback
     getAllCategories(callback)
     {
         const url = `${config.baseUrl}/categories`;
@@ -22,6 +25,7 @@ class CategoryService {
     }
 }
 
+// create the service when the page loads
 document.addEventListener('DOMContentLoaded', () => {
     categoryService = new CategoryService();
 });

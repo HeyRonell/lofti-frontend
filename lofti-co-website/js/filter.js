@@ -1,3 +1,4 @@
+// Builds the category and color buttons on the shop page.
 
 // the colors in the store, and what each one looks like on screen
 const colors = {
@@ -18,6 +19,7 @@ const colors = {
     Yellow: "#f6ce2e"
 };
 
+// makes one button for each category from the API
 function loadCategories(categories)
 {
     const list = document.getElementById('category-list');
@@ -33,6 +35,7 @@ function loadCategories(categories)
     })
 }
 
+// makes one round button for each color above
 function loadColors()
 {
     const list = document.getElementById('color-list');

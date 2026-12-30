@@ -1,4 +1,6 @@
+// Runs when someone clicks something. Each function hands the work to a service.
 
+// opens the login pop-up
 function showLoginForm()
 {
     templateBuilder.build('login-form', {}, 'login', () => {
@@ -6,11 +8,13 @@ function showLoginForm()
     });
 }
 
+// closes any pop-up
 function hideModalForm()
 {
     templateBuilder.clear('login');
 }
 
+// reads the login form and tries to log in
 function login()
 {
     const username = document.getElementById("username").value;
@@ -20,6 +24,7 @@ function login()
     hideModalForm()
 }
 
+// opens the large photo
 function showImageDetailForm(product, imageUrl)
 {
     const imageDetail = {
@@ -30,6 +35,7 @@ function showImageDetailForm(product, imageUrl)
     templateBuilder.build('image-detail',imageDetail,'login')
 }
 
+// shows the shop page with every product
 function loadHome()
 {
     // start fresh, so the filters on screen always match the products
@@ -44,11 +50,13 @@ function loadHome()
     window.scrollTo(0, 0);
 }
 
+// shows the profile page
 function editProfile()
 {
     profileService.loadProfile();
 }
 
+// reads the profile form and saves it
 function saveProfile()
 {
     const firstName = document.getElementById("firstName").value;
@@ -74,11 +82,13 @@ function saveProfile()
     profileService.updateProfile(profile);
 }
 
+// shows the cart page
 function showCart()
 {
     cartService.openCart();
 }
 
+// filters by category (control is the button that was clicked)
 function setCategory(control)
 {
     markChosen('category-list', control);
@@ -88,6 +98,7 @@ function setCategory(control)
     productService.search();
 }
 
+// filters by color
 function setSubcategory(control)
 {
     // clicking the chosen color again turns it off
@@ -106,6 +117,7 @@ function showPrice(control)
     document.getElementById(`${control.id}-display`).innerText = control.value;
 }
 
+// filters by lowest price
 function setMinPrice(control)
 {
     showPrice(control);
@@ -113,6 +125,7 @@ function setMinPrice(control)
     productService.search();
 }
 
+// filters by highest price
 function setMaxPrice(control)
 {
     showPrice(control);
@@ -123,10 +136,12 @@ function setMaxPrice(control)
     productService.search();
 }
 
+// pressing Escape closes any pop-up
 document.addEventListener('keydown', event => {
     if(event.key === "Escape") hideModalForm();
 });
 
+// when the page finishes loading, show the shop
 document.addEventListener('DOMContentLoaded', () => {
 
     loadHome();

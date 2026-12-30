@@ -1,15 +1,20 @@
+// Searches for products and keeps track of the filters.
+
 let productService;
 
 class ProductService {
 
+    // names of the photos we have
     photos = [];
 
 
+    // the filters chosen right now (undefined means not chosen)
     filter = {
         cat: undefined,
         minPrice: undefined,
         maxPrice: undefined,
         subCategory: undefined,
+        // turns the filters into the end of a URL, like ?cat=1&maxPrice=50
         queryString: () => {
             let qs = "";
             if(this.filter.cat){ qs = `cat=${this.filter.cat}`; }
@@ -36,6 +41,7 @@ class ProductService {
         }
     }
 
+    // runs once, when the service is created
     constructor() {
 
         //load list of photos into memory
@@ -46,10 +52,12 @@ class ProductService {
             });
     }
 
+    // true if we have this photo
     hasPhoto(photo){
         return this.photos.filter(p => p == photo).length > 0;
     }
 
+    // the add methods save a filter, or clear it if nothing was chosen
     addCategoryFilter(cat)
     {
         if(cat == 0) this.clearCategoryFilter();
@@ -71,6 +79,7 @@ class ProductService {
         else this.filter.subCategory = subCategory;
     }
 
+    // the clear methods remove a filter
     clearCategoryFilter()
     {
         this.filter.cat = undefined;
@@ -88,6 +97,7 @@ class ProductService {
         this.filter.subCategory = undefined;
     }
 
+    // removes every filter
     clearFilters()
     {
         this.clearCategoryFilter();
@@ -102,6 +112,7 @@ class ProductService {
         return this.hasPhoto(photo) ? photo : "no-image.jpg";
     }
 
+    // GET /products with the filters, then shows the results
     search()
     {
         const url = `${config.baseUrl}/products${this.filter.queryString()}`;
@@ -134,6 +145,7 @@ class ProductService {
             });
     }
 
+    // shows the Add to cart buttons only when logged in
     enableButtons()
     {
         const loggedIn = userService.isLoggedIn();
@@ -149,6 +161,7 @@ class ProductService {
 }
 
 
+// create the service when the page loads
 document.addEventListener('DOMContentLoaded', () => {
     productService = new ProductService();
 
