@@ -1,0 +1,68 @@
+/* ---------- Lofti Co. animations ----------
+   All the movement on the site is here. To turn it all off, remove this file from index.html. */
+
+/* header art: the old picture fades away while the new words rise into place */
+.hero-old
+{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    object-fit: cover;
+}
+
+.hero-old.fade-out { animation: fade-out 0.6s ease forwards; }
+.hero-text.rise { animation: rise 0.6s ease-out; }
+
+/* photos zoom in a little under the mouse (phones don't have one, so they skip this) */
+@media (hover: hover)
+{
+    .product .photo { overflow: hidden; }
+    .product .photo img, .type-photo img { transition: transform 0.5s ease-out; }
+    .product .photo:hover img, #type-list button:hover .type-photo img { transform: scale(1.05); }
+}
+
+/* the search suggestions drop down */
+#suggestions { animation: drop 0.2s ease-out; }
+
+/* the filter panel eases open */
+#filter-panel
+{
+    overflow: clip;
+    overflow-clip-margin: 6px;      /* leaves room for the ring around the chosen color */
+    animation: open 0.35s ease-out;
+}
+
+/* the cart number pops when something is added */
+#cart-items.pop { animation: pop 0.4s ease-out; }
+
+@keyframes fade-out { to { opacity: 0; } }
+
+@keyframes rise
+{
+    from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes drop
+{
+    from { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes open
+{
+    from { max-height: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; opacity: 0; }
+    to { max-height: 640px; }
+}
+
+@keyframes pop
+{
+    40% { transform: scale(1.4); }
+}
+
+/* some people get dizzy from movement and turn it off on their computer, so respect that */
+@media (prefers-reduced-motion: reduce)
+{
+    .hero-old, .hero-text, #suggestions, #filter-panel, #cart-items { animation-duration: 0.01ms !important; }
+    .photo img, .type-photo img { transition: none !important; }
+    .product .photo:hover img, #type-list button:hover .type-photo img { transform: none !important; }
+}
