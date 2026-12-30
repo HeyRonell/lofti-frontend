@@ -350,6 +350,70 @@ function scrollToClothes()
     document.getElementById('type-list').scrollIntoView();
 }
 
+// how many products are in each featured row
+const featuredCount = 5;
+
+// the All clothing page: one row of featured products for each category
+function showFeatured(products)
+{
+    const content = document.getElementById('content');
+    content.innerHTML = "";
+
+    Object.entries(categoryNames).forEach(([id, name]) => {
+        const picks = pickFeatured(products.filter(product => product.categoryId === Number(id)));
+
+        // skip a category that has no products
+        if(picks.length === 0) return;
+
+        const section = document.createElement('section');
+        section.className = "featured";
+        content.appendChild(section);
+
+        const title = document.createElement('h2');
+        title.className = "featured-title";
+        title.innerText = name;
+        section.appendChild(title);
+
+        const row = document.createElement('div');
+        row.className = "featured-row";
+        row.id = `featured-${id}`;
+        section.appendChild(row);
+        templateBuilder.build('product', { products: picks }, row.id, productService.enableButtons);
+
+        const more = document.createElement('button');
+        more.type = "button";
+        more.className = "btn btn-outline show-more";
+        more.innerText = `Show more ${name.toLowerCase()}`;
+        more.addEventListener('click', () => openCategory(id));
+        section.appendChild(more);
+    });
+}
+
+// picks products marked as featured in the database, one of each type first so the row has variety
+function pickFeatured(products)
+{
+    // photos that fill the whole card (named full-...) go first
+    const fillsCard = product => product.imageUrl.startsWith("full-") ? 1 : 0;
+
+    const featured = products.filter(product => product.featured)
+        .sort((a, b) => fillsCard(b) - fillsCard(a));
+    const others = products.filter(product => !product.featured);
+
+    const firstOfType = featured.filter((product, index) =>
+        featured.findIndex(other => getType(other) === getType(product)) === index);
+
+    // a Set removes repeats; if there aren't enough featured products, the others fill the row
+    return [...new Set([...firstOfType, ...featured, ...others])].slice(0, featuredCount);
+}
+
+// opens a category's full page, the same as clicking its tab
+function openCategory(id)
+{
+    document.querySelector(`#category-list button[value="${id}"]`)?.click();
+    // jump straight to the top instead of gliding there
+    window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 // makes one tab for each category from the API, then the photo buttons
 function loadCategories(categories)
 {

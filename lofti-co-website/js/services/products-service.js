@@ -120,6 +120,12 @@ class ProductService {
         return this.hasPhoto(photo) ? photo : "no-image.jpg";
     }
 
+    // true on All clothing when nothing is filtered, so the featured rows show instead of every product
+    showsFeatured()
+    {
+        return !this.type && !this.searchText && this.filter.queryString() === "";
+    }
+
     // GET /products with the filters, then shows the results
     search()
     {
@@ -155,6 +161,16 @@ class ProductService {
 
                  const count = data.products.length;
                  document.getElementById("results-count").innerText = count === 1 ? "1 item" : `${count} items`;
+
+                 // the featured rows are stacked, so they can't use the product grid
+                 const featured = this.showsFeatured() && count > 0;
+                 document.getElementById("content").classList.toggle("content", !featured);
+
+                 if(featured)
+                 {
+                     showFeatured(data.products);
+                     return;
+                 }
 
                  // the empty page has different words for a search
                  data.searching = this.searchText !== undefined;

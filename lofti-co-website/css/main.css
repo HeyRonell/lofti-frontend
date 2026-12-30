@@ -509,6 +509,26 @@ main { flex: 1; }
 
 .product .photo:focus-visible { outline-offset: -3px; }
 
+/* the featured rows on All clothing */
+.featured { margin-bottom: 72px; }
+.featured-title { margin-bottom: 16px; font-size: 1.5rem; }
+
+.featured-row
+{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 32px 2px;
+}
+
+.show-more { display: block; margin: 28px auto 0; padding: 10px 32px; }
+
+/* four in a row when there is less room */
+@media (max-width: 1200px)
+{
+    .featured-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .featured-row .product:nth-child(5) { display: none; }
+}
+
 .placeholder { aspect-ratio: 3 / 4; background: var(--photo); }
 
 .product > :not(.photo) { padding-left: 4px; padding-right: 20px; }
@@ -833,7 +853,8 @@ footer .wordmark { font-size: 1.25rem; color: var(--white); }
     .results-bar { gap: 10px; margin-top: 24px; }
     .results-bar h1 { font-size: 1.5rem; }
 
-    .content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 2px; }
+    .content, .featured-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 2px; }
+    .featured { margin-bottom: 48px; }
     .product .photo { padding: 10px; }
     .product > :not(.photo) { padding-right: 10px; }
     .product h2 { font-size: 1rem; }
