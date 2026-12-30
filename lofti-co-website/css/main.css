@@ -353,7 +353,7 @@ main { flex: 1; }
 .cart-item .photo { width: 128px; height: 128px; padding: 8px; }
 .cart-item h2 { font-size: 1.25rem; }
 .cart-item .price { font-size: 1.125rem; }
-.cart-item p:last-child { margin-top: 12px; }
+.cart-item p:nth-child(3) { margin-top: 12px; }
 
 .cart-summary
 {
@@ -366,7 +366,44 @@ main { flex: 1; }
     font-weight: 700;
 }
 
-.cart-summary .btn { justify-self: start; padding-left: 0; }
+.quantity
+{
+    display: inline-flex;
+    align-items: center;
+    margin-top: 12px;
+    border: 1px solid #85858f;
+}
+
+.quantity span { min-width: 36px; text-align: center; font-weight: 700; }
+
+.quantity button
+{
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font-size: 1.375rem;
+    line-height: 1;
+}
+
+.quantity button:hover:enabled { background: var(--photo); }
+.quantity button:disabled { color: #a9a9b3; cursor: default; }
+
+.shipping { margin-top: 36px; }
+.shipping h2 { font-size: 1.125rem; margin-bottom: 4px; }
+.shipping .btn { padding-left: 0; }
+
+.cart-actions
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.cart-actions .btn-main { padding: 14px 32px; font-size: 1.125rem; }
+
+.order-number { margin: -12px 0 32px; font-size: 1.25rem; }
 
 .empty { grid-column: 1 / -1; }
 .empty h2 { font-size: 1.375rem; margin-bottom: 8px; }
