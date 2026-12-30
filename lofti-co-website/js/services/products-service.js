@@ -44,6 +44,9 @@ class ProductService {
     // the chosen type, like Jeans (see productTypes in filter.js)
     type = undefined;
 
+    // the words from the search box (see search.js)
+    searchText = undefined;
+
     // runs once, when the service is created
     constructor() {
 
@@ -104,6 +107,7 @@ class ProductService {
     clearFilters()
     {
         this.type = undefined;
+        this.searchText = undefined;
         this.clearCategoryFilter();
         this.clearMinPriceFilter();
         this.clearMaxPriceFilter();
@@ -133,6 +137,12 @@ class ProductService {
                      data.products = data.products.filter(product => getType(product) === this.type);
                  }
 
+                 // the API can't search by name, so do that here too
+                 if(this.searchText)
+                 {
+                     data.products = findMatches(data.products, this.searchText);
+                 }
+
                  data.products.forEach(product => {
                      product.imageUrl = this.getPhoto(product.imageUrl);
                      product.displayPrice = product.price.toFixed(2);
@@ -145,6 +155,10 @@ class ProductService {
 
                  const count = data.products.length;
                  document.getElementById("results-count").innerText = count === 1 ? "1 item" : `${count} items`;
+
+                 // the empty page has different words for a search
+                 data.searching = this.searchText !== undefined;
+                 data.filtering = !data.searching;
 
                  const template = count > 0 ? 'product' : 'no-results';
                  templateBuilder.build(template, data, 'content', this.enableButtons);

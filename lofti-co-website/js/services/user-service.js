@@ -89,7 +89,10 @@ class UserService {
                 loggedout: !this.isLoggedIn()
             };
 
-        templateBuilder.build('header', user, 'header-user', callback);
+        templateBuilder.build('header', user, 'header-user', () => {
+            showSearchText();   // keep the search in the box after logging in
+            if(callback) callback();
+        });
     }
 
     // POST /register (the site has no sign-up form yet)

@@ -35,15 +35,20 @@ function showImageDetailForm(product, imageUrl)
     templateBuilder.build('image-detail',imageDetail,'login')
 }
 
-// shows the shop page with every product
-function loadHome()
+// shows the shop page with every product, or just the ones that match a search
+function loadHome(searchText)
 {
     // start fresh, so the filters on screen always match the products
     productService.clearFilters();
+    productService.searchText = searchText;
+    showSearchText();
 
     templateBuilder.build('home', {}, 'main', () => {
         loadColors();
-        showHero("All clothing");
+
+        // no wide picture for a search, so the results are right at the top
+        showHero(searchText ? undefined : "All clothing");
+        if(searchText) document.getElementById("results-title").innerText = `Results for "${searchText}"`;
         loadHeroPrices();
 
         // the categories come first, because sorting products into types needs them
@@ -98,6 +103,7 @@ function setCategory(control)
     const name = control.innerText;
     const showAll = control.value === "0";
 
+    clearSearch();
     markChosen('category-list', control);
     showTypes(showAll ? undefined : name);
     showHero(name);
@@ -114,6 +120,7 @@ function setType(control, type)
     const alreadyChosen = control.getAttribute('aria-pressed') === "true";
     const tab = document.querySelector('#category-list [aria-pressed=true]');
 
+    clearSearch();
     markChosen('type-list', alreadyChosen ? null : control);
     document.getElementById("results-title").innerText = alreadyChosen ? tab.innerText : type.name;
 

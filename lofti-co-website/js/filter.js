@@ -134,7 +134,7 @@ function loadHeroPrices()
 
             // skip this if someone already left the shop page
             const section = document.getElementById('hero');
-            if(section) showHero(section.dataset.tab);
+            if(section && !productService.searchText) showHero(section.dataset.tab);
         })
         .catch(() => {});   // no prices is fine, the picture still shows
 }
