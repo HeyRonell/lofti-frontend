@@ -14,7 +14,7 @@ class ShoppingCartService {
     profile = {};
 
     // POST /cart/products/{id}
-    addToCart(productId)
+    addToCart(productId, button)
     {
         const url = `${config.baseUrl}/cart/products/${productId}`;
 
@@ -23,6 +23,7 @@ class ShoppingCartService {
                 this.setCart(response.data)
 
                 this.updateCartDisplay()
+                this.confirmAdded(button);
 
             })
             .catch(error => {
@@ -33,6 +34,22 @@ class ShoppingCartService {
 
                 templateBuilder.append("error", data, "errors")
             })
+    }
+
+    // changes the button to "Added" for a moment
+    confirmAdded(button)
+    {
+        if(!button) return;
+
+        button.innerText = "Added";
+        button.classList.add("is-added");
+
+        // if it is clicked again, start the timer over
+        clearTimeout(button.timer);
+        button.timer = setTimeout(() => {
+            button.innerText = "Add to cart";
+            button.classList.remove("is-added");
+        }, 1500);
     }
 
     // saves the cart that the API sent back

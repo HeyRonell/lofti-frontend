@@ -41,6 +41,9 @@ class ProductService {
         }
     }
 
+    // the chosen type, like Jeans (see productTypes in filter.js)
+    type = undefined;
+
     // runs once, when the service is created
     constructor() {
 
@@ -100,6 +103,7 @@ class ProductService {
     // removes every filter
     clearFilters()
     {
+        this.type = undefined;
         this.clearCategoryFilter();
         this.clearMinPriceFilter();
         this.clearMaxPriceFilter();
@@ -123,9 +127,20 @@ class ProductService {
                  const data = {};
                  data.products = response.data;
 
+                 // the API doesn't know about types, so pick those out here
+                 if(this.type)
+                 {
+                     data.products = data.products.filter(product => getType(product) === this.type);
+                 }
+
                  data.products.forEach(product => {
                      product.imageUrl = this.getPhoto(product.imageUrl);
                      product.displayPrice = product.price.toFixed(2);
+
+                     // blanks are fine, but the template can't handle null
+                     product.description = product.description ?? "";
+                     product.subCategory = product.subCategory ?? "";
+                     product.colorValue = colors[product.subCategory] ?? "transparent";
                  })
 
                  const count = data.products.length;

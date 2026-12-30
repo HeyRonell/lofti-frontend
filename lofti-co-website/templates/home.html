@@ -1,34 +1,43 @@
-<section class="sign">
-    <p class="sign-name">Lofti <span>Co.</span></p>
-</section>
-
 <div class="shop">
-    <aside class="filter-box">
-        <h2>Category</h2>
-        <!-- the category buttons are added by loadCategories() in filter.js -->
-        <div id="category-list">
-            <button type="button" value="0" aria-pressed="true" onclick="setCategory(this)">All clothing</button>
+    <!-- the other tabs are added by loadCategories() in filter.js -->
+    <div id="category-list" role="group" aria-label="Category">
+        <button type="button" value="0" aria-pressed="true" onclick="setCategory(this)">All clothing</button>
+    </div>
+
+    <!-- the photo buttons are added by showTypes() in filter.js -->
+    <div id="type-list" role="group" aria-label="Type of clothing"></div>
+
+    <div class="results-bar">
+        <h1 id="results-title">All clothing</h1>
+        <span id="results-count" aria-live="polite">Loading</span>
+        <button type="button" id="filter-button" aria-expanded="false" aria-controls="filter-panel" onclick="toggleFilters()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10m6 0h2M3 17h2m6 0h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
+            <span id="filter-label">Filter</span>
+        </button>
+    </div>
+
+    <div id="filter-panel" class="hidden">
+        <div>
+            <h2>Color <span id="color-name">Any</span></h2>
+            <!-- the color buttons are added by loadColors() in filter.js -->
+            <div id="color-list"></div>
         </div>
-
-        <h2>Price</h2>
-        <label for="min-price">Minimum <span>$<span id="min-price-display">0</span></span></label>
-        <input type="range" id="min-price" min="0" max="200" step="5" value="0"
-               oninput="showPrice(this)" onchange="setMinPrice(this)">
-        <label for="max-price">Maximum <span>$<span id="max-price-display">200</span></span></label>
-        <input type="range" id="max-price" min="0" max="200" step="5" value="200"
-               oninput="showPrice(this)" onchange="setMaxPrice(this)">
-
-        <h2>Color <span id="color-name">Any</span></h2>
-        <!-- the color buttons are added by loadColors() in filter.js -->
-        <div id="color-list"></div>
-    </aside>
-
-    <section class="results">
-        <div class="results-header">
-            <h1 id="results-title">All clothing</h1>
-            <span id="results-count"></span>
+        <div>
+            <h2>Price</h2>
+            <label for="min-price">Minimum <span>$<span id="min-price-display">0</span></span></label>
+            <input type="range" id="min-price" min="0" max="200" step="5" value="0"
+                   oninput="showPrice(this)" onchange="setMinPrice(this)">
+            <label for="max-price">Maximum <span>$<span id="max-price-display">200</span></span></label>
+            <input type="range" id="max-price" min="0" max="200" step="5" value="200"
+                   oninput="showPrice(this)" onchange="setMaxPrice(this)">
         </div>
-        <p id="login-note" class="hidden"><a href="#" onclick="showLoginForm();return false;">Log in</a> to add items to your cart.</p>
-        <div id="content" class="content"></div>
-    </section>
+        <button type="button" class="btn btn-quiet" onclick="loadHome()">Clear all</button>
+    </div>
+
+    <p id="login-note" class="hidden"><a href="#" onclick="showLoginForm();return false;">Log in</a> to add items to your cart.</p>
+
+    <!-- the gray tiles show until the products arrive -->
+    <div id="content" class="content">
+        <div class="placeholder"></div><div class="placeholder"></div><div class="placeholder"></div><div class="placeholder"></div>
+    </div>
 </div>

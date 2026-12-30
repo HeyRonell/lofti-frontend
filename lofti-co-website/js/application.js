@@ -43,8 +43,10 @@ function loadHome()
 
     templateBuilder.build('home', {}, 'main', () => {
         loadColors();
-        productService.search();
-        categoryService.getAllCategories(loadCategories);
+
+        // the categories come first, because sorting products into types needs them
+        categoryService.getAllCategories(loadCategories)
+            .then(() => productService.search());
     });
 
     window.scrollTo(0, 0);
@@ -88,13 +90,31 @@ function showCart()
     cartService.openCart();
 }
 
-// filters by category (control is the button that was clicked)
+// shows one category (control is the tab that was clicked)
 function setCategory(control)
 {
-    markChosen('category-list', control);
-    document.getElementById("results-title").innerText = control.innerText;
+    const name = control.innerText;
+    const showAll = control.value === "0";
 
+    markChosen('category-list', control);
+    showTypes(showAll ? undefined : name);
+    document.getElementById("results-title").innerText = name;
+
+    productService.type = undefined;
     productService.addCategoryFilter(control.value);
+    productService.search();
+}
+
+// shows one type, like Jeans; clicking it again goes back to the whole category
+function setType(control, type)
+{
+    const alreadyChosen = control.getAttribute('aria-pressed') === "true";
+    const tab = document.querySelector('#category-list [aria-pressed=true]');
+
+    markChosen('type-list', alreadyChosen ? null : control);
+    document.getElementById("results-title").innerText = alreadyChosen ? tab.innerText : type.name;
+
+    productService.type = alreadyChosen ? undefined : type;
     productService.search();
 }
 
@@ -108,6 +128,7 @@ function setSubcategory(control)
     document.getElementById("color-name").innerText = alreadyChosen ? "Any" : control.value;
 
     productService.addSubcategoryFilter(alreadyChosen ? "" : control.value);
+    showFilterCount();
     productService.search();
 }
 
@@ -122,6 +143,7 @@ function setMinPrice(control)
 {
     showPrice(control);
     productService.addMinPriceFilter(control.value);
+    showFilterCount();
     productService.search();
 }
 
@@ -133,6 +155,7 @@ function setMaxPrice(control)
     // all the way to the right means "no maximum"
     const value = control.value !== control.max ? control.value : "";
     productService.addMaxPriceFilter(value);
+    showFilterCount();
     productService.search();
 }
 

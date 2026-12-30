@@ -19,12 +19,46 @@ const colors = {
     Yellow: "#f6ce2e"
 };
 
-// makes one button for each category from the API
+// The photo buttons. A product belongs to the first type with a word that is in its name.
+// To add your own, copy a line and change it. The category must match a name in the database.
+const productTypes = [
+    { name: "Outerwear", category: "Tops", photo: "denim-jacket.jpg", words: ["jacket", "coat", "parka", "vest"] },
+    { name: "Hoodies & sweaters", category: "Tops", photo: "champion-hoodie.jpg", words: ["hoodie", "sweater", "sweatshirt", "cardigan", "fleece"] },
+    { name: "T-shirts & tanks", category: "Tops", photo: "white-tshirt.jpg", words: ["t-shirt", "tee", "tank", "crop top"] },
+    { name: "Shirts & blouses", category: "Tops", photo: "blouse.jpg", words: ["shirt", "blouse", "polo"] },
+    { name: "Dresses", category: "Tops", photo: "floral-dress.jpg", words: ["dress"] },
+    { name: "Jeans", category: "Bottoms", photo: "high-waist-jeans.jpg", words: ["jean"] },
+    { name: "Shorts", category: "Bottoms", photo: "athletic-shorts.jpg", words: ["short"] },
+    { name: "Skirts", category: "Bottoms", photo: "maxi-skirt.jpg", words: ["skirt"] },
+    { name: "Pants", category: "Bottoms", photo: "track-pants.jpg", words: ["pant", "sweatpant", "chino", "legging", "jogger"] },
+    { name: "Boots", category: "Shoes", photo: "hiking-boots.jpg", words: ["boot"] },
+    { name: "Sandals", category: "Shoes", photo: "flip-flops.jpg", words: ["sandal", "flip flop", "slide"] },
+    { name: "Dress shoes & flats", category: "Shoes", photo: "dress-shoes-cutout.jpg", words: ["dress shoe", "loafer", "flat", "heel"] },
+    { name: "Sneakers", category: "Shoes", photo: "skate-shoes.jpg", words: ["sneaker", "running", "basketball", "skateboard", "slip-on", "reebok"] }
+];
+
+// category names by ID, like { 1: "Tops" }, filled in by loadCategories()
+const categoryNames = {};
+
+// finds the type for one product, or undefined if none of the words fit
+function getType(product)
+{
+    return productTypes.find(type => {
+        // matches whole words, so "tee" doesn't match "steel"; the end allows plurals
+        const words = new RegExp(`\\b(${type.words.join("|")})(e?s)?\\b`, "i");
+
+        return type.category === categoryNames[product.categoryId] && words.test(product.name);
+    });
+}
+
+// makes one tab for each category from the API, then the photo buttons
 function loadCategories(categories)
 {
     const list = document.getElementById('category-list');
 
     categories.forEach(c => {
+        categoryNames[c.categoryId] = c.name;
+
         const button = document.createElement('button');
         button.type = "button";
         button.value = c.categoryId;
@@ -33,6 +67,39 @@ function loadCategories(categories)
         button.addEventListener('click', () => setCategory(button));
         list.appendChild(button);
     })
+
+    showTypes();
+}
+
+// shows the photo buttons for one category, or all of them
+function showTypes(categoryName)
+{
+    const list = document.getElementById('type-list');
+    list.innerHTML = "";
+
+    productTypes
+        .filter(type => !categoryName || type.category === categoryName)
+        .forEach(type => {
+            const button = document.createElement('button');
+            button.type = "button";
+            button.setAttribute('aria-pressed', "false");
+            button.addEventListener('click', () => setType(button, type));
+
+            const frame = document.createElement('div');
+            frame.className = "type-photo";
+            button.appendChild(frame);
+
+            const photo = document.createElement('img');
+            photo.src = `images/products/${type.photo}`;
+            photo.alt = "";
+            frame.appendChild(photo);
+
+            const label = document.createElement('span');
+            label.innerText = type.name;
+            button.appendChild(label);
+
+            list.appendChild(button);
+        });
 }
 
 // makes one round button for each color above
@@ -59,4 +126,21 @@ function markChosen(listId, chosen)
     document.querySelectorAll(`#${listId} button`).forEach(button => {
         button.setAttribute('aria-pressed', button === chosen);
     });
+}
+
+// opens or closes the color and price filters
+function toggleFilters()
+{
+    const panel = document.getElementById("filter-panel");
+    const closed = panel.classList.toggle("hidden");
+    document.getElementById("filter-button").setAttribute("aria-expanded", !closed);
+}
+
+// shows how many color and price filters are on, like "Filter (2)"
+function showFilterCount()
+{
+    const { minPrice, maxPrice, subCategory } = productService.filter;
+    const count = [minPrice, maxPrice, subCategory].filter(value => value !== undefined).length;
+
+    document.getElementById("filter-label").innerText = count > 0 ? `Filter (${count})` : "Filter";
 }
