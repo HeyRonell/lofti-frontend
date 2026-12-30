@@ -7,6 +7,9 @@ class ShoppingCartService {
         total:0
     };
 
+    // where the order will be sent, loaded from the user's profile
+    profile = {};
+
     addToCart(productId)
     {
         const url = `${config.baseUrl}/cart/products/${productId}`;
@@ -66,15 +69,29 @@ class ShoppingCartService {
 
     }
 
+    // gets the latest cart and shipping address, then shows the cart page
+    openCart()
+    {
+        return Promise.all([
+                axios.get(`${config.baseUrl}/cart`),
+                axios.get(`${config.baseUrl}/profile`)
+            ])
+            .then(([cartResponse, profileResponse]) => {
+                this.setCart(cartResponse.data);
+                this.profile = profileResponse.data;
+
+                this.updateCartDisplay();
+                this.loadCartPage();
+                window.scrollTo(0, 0);
+            })
+            .catch(error => {
+                this.showError("Your cart didn't load. Try logging in again.");
+            });
+    }
+
     loadCartPage()
     {
-        const main = document.getElementById("main")
-        main.innerHTML = "";
-
-        const contentDiv = this.addElement(main, "div", "content-form cart-page");
-        contentDiv.id = "content";
-
-        this.addElement(contentDiv, "h1", "", "Your cart");
+        const contentDiv = this.startPage("Your cart");
 
         if(this.cart.items.length === 0)
         {
@@ -86,15 +103,28 @@ class ShoppingCartService {
 
         const list = this.addElement(contentDiv, "div", "cart-items-list");
         this.cart.items.forEach(item => {
-            this.buildItem(item, list)
+            const details = this.buildItem(item, list);
+            this.buildQuantity(item, details);
         });
 
-        const summary = this.addElement(contentDiv, "div", "cart-summary");
-        this.addElement(summary, "span", "", "Total");
-        this.addElement(summary, "span", "cart-total", `$${this.cart.total.toFixed(2)}`);
-        this.addButton(summary, "btn btn-quiet", "Clear cart", () => this.clearCart());
+        this.buildTotal(contentDiv, this.cart.total);
+        this.buildShipping(contentDiv);
     }
 
+    // clears the page and adds a heading, ready for content
+    startPage(title)
+    {
+        const main = document.getElementById("main")
+        main.innerHTML = "";
+
+        const contentDiv = this.addElement(main, "div", "content-form cart-page");
+        contentDiv.id = "content";
+
+        this.addElement(contentDiv, "h1", "", title);
+        return contentDiv;
+    }
+
+    // one product row, used on the cart page and the order page
     buildItem(item, parent)
     {
         const row = this.addElement(parent, "div", "cart-item");
@@ -112,6 +142,137 @@ class ShoppingCartService {
         this.addElement(details, "p", "", `${item.quantity} × $${item.product.price.toFixed(2)}`);
 
         this.addElement(row, "span", "price", `$${item.lineTotal.toFixed(2)}`);
+        return details;
+    }
+
+    // the minus and plus buttons
+    buildQuantity(item, parent)
+    {
+        const id = item.product.productId;
+        const name = item.product.name;
+        const controls = this.addElement(parent, "div", "quantity");
+
+        const minus = this.addButton(controls, "", "−", () => this.updateQuantity(id, item.quantity - 1, minus.id));
+        minus.id = `minus-${id}`;
+        minus.disabled = item.quantity <= 1;
+        minus.setAttribute("aria-label", `One less ${name}`);
+
+        this.addElement(controls, "span", "", item.quantity);
+
+        const plus = this.addButton(controls, "", "+", () => this.updateQuantity(id, item.quantity + 1, plus.id));
+        plus.id = `plus-${id}`;
+        plus.setAttribute("aria-label", `One more ${name}`);
+    }
+
+    buildTotal(parent, total)
+    {
+        const row = this.addElement(parent, "div", "cart-summary");
+        this.addElement(row, "span", "", "Total");
+        this.addElement(row, "span", "cart-total", `$${total.toFixed(2)}`);
+    }
+
+    // the shipping address, and the buttons at the bottom of the cart
+    buildShipping(parent)
+    {
+        const shipping = this.addElement(parent, "div", "shipping");
+        const actions = this.addElement(parent, "div", "cart-actions");
+
+        if(this.hasAddress())
+        {
+            this.addElement(shipping, "h2", "", "Shipping to");
+            this.addElement(shipping, "p", "", this.formatAddress(this.profile));
+            this.addButton(shipping, "btn btn-quiet", "Change address", () => editProfile());
+
+            const placeOrder = this.addButton(actions, "btn btn-main", "Place order", () => this.checkout(placeOrder));
+        }
+        else
+        {
+            this.addElement(shipping, "h2", "", "Where should we send it?");
+            this.addElement(shipping, "p", "", "Add your full address to your profile, then come back to place your order.");
+
+            this.addButton(actions, "btn btn-main", "Add address", () => editProfile());
+        }
+
+        this.addButton(actions, "btn btn-quiet", "Clear cart", () => this.clearCart());
+    }
+
+    hasAddress()
+    {
+        const { address, city, state, zip } = this.profile;
+
+        // true only if none of them are blank
+        return [address, city, state, zip].every(part => part && part.trim() !== "");
+    }
+
+    formatAddress(place)
+    {
+        return `${place.address}, ${place.city}, ${place.state} ${place.zip}`;
+    }
+
+    updateQuantity(productId, quantity, buttonId)
+    {
+        const url = `${config.baseUrl}/cart/products/${productId}`;
+
+        axios.put(url, { quantity: quantity })
+            .then(response => {
+                this.setCart(response.data);
+                this.updateCartDisplay();
+                this.loadCartPage();
+
+                // the page was rebuilt, so put the keyboard back on the same button
+                document.getElementById(buttonId)?.focus();
+            })
+            .catch(error => {
+                this.showError("The quantity didn't change. Try again.");
+            });
+    }
+
+    checkout(button)
+    {
+        // stops a double click from sending the order twice
+        button.disabled = true;
+
+        // the API clears the cart, so keep a copy to show on the next page
+        const purchased = this.cart;
+
+        axios.post(`${config.baseUrl}/orders`)
+            .then(response => {
+                this.setCart({ items: {}, total: 0 });
+                this.updateCartDisplay();
+                this.loadOrderPage(response.data, purchased);
+            })
+            .catch(error => {
+                button.disabled = false;
+                this.showError("Your order wasn't placed. Try again.");
+            });
+    }
+
+    loadOrderPage(order, purchased)
+    {
+        const contentDiv = this.startPage("Order placed");
+
+        this.addElement(contentDiv, "p", "order-number", `Your order number is ${order.orderId}.`);
+
+        const list = this.addElement(contentDiv, "div", "cart-items-list");
+        purchased.items.forEach(item => {
+            this.buildItem(item, list);
+        });
+
+        this.buildTotal(contentDiv, purchased.total);
+
+        const shipping = this.addElement(contentDiv, "div", "shipping");
+        this.addElement(shipping, "h2", "", "Shipping to");
+        this.addElement(shipping, "p", "", this.formatAddress(order));
+
+        const actions = this.addElement(contentDiv, "div", "cart-actions");
+        this.addButton(actions, "btn btn-main", "Keep shopping", () => loadHome());
+
+        window.scrollTo(0, 0);
+    }
+
+    showError(message)
+    {
+        templateBuilder.append("error", { error: message }, "errors");
     }
 
     // creates an element, adds it to the page and returns it

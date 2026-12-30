@@ -76,7 +76,7 @@ function saveProfile()
 
 function showCart()
 {
-    cartService.loadCartPage();
+    cartService.openCart();
 }
 
 function setCategory(control)
