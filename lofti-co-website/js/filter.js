@@ -14,19 +14,21 @@ const colors = {
     Green: "#2c7a4b",
     Blue: "#3f74b5",
     Navy: "#1f2d57",
+    Purple: "#5a36b8",
     Pink: "#f2a0b5",
     Red: "#d3222f",
+    Rust: "#b8593a",
     Yellow: "#f6ce2e"
 };
 
 // The photo buttons. A product belongs to the first type with a word that is in its name.
 // To add your own, copy a line and change it. The category must match a name in the database.
 const productTypes = [
-    { name: "Outerwear", category: "Tops", photo: "denim-jacket.jpg", words: ["jacket", "coat", "parka", "vest"] },
+    { name: "Outerwear", category: "Tops", photo: "denim-jacket.jpg", words: ["jacket", "coat", "parka", "vest", "blazer"] },
     { name: "Hoodies & sweaters", category: "Tops", photo: "champion-hoodie.jpg", words: ["hoodie", "sweater", "sweatshirt", "cardigan", "fleece"] },
     { name: "T-shirts & tanks", category: "Tops", photo: "white-tshirt.jpg", words: ["t-shirt", "tee", "tank", "crop top"] },
     { name: "Shirts & blouses", category: "Tops", photo: "blouse.jpg", words: ["shirt", "blouse", "polo"] },
-    { name: "Dresses", category: "Tops", photo: "floral-dress.jpg", words: ["dress"] },
+    { name: "Dresses & rompers", category: "Tops", photo: "floral-dress.jpg", words: ["dress", "romper"] },
     { name: "Jeans", category: "Bottoms", photo: "high-waist-jeans.jpg", words: ["jean"] },
     { name: "Shorts", category: "Bottoms", photo: "athletic-shorts.jpg", words: ["short"] },
     { name: "Skirts", category: "Bottoms", photo: "maxi-skirt.jpg", words: ["skirt"] },

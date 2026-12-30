@@ -353,6 +353,10 @@ main { flex: 1; }
     container-type: size;
 }
 
+/* photos with a name that starts with "full-" fill the whole card, with no gray around them */
+.photo:has(img[src*="/full-"]) { padding: 0; }
+.photo img[src*="/full-"] { object-fit: cover; mix-blend-mode: normal; }
+
 .product .photo:focus-visible { outline-offset: -3px; }
 
 .placeholder { aspect-ratio: 3 / 4; background: var(--photo); }
