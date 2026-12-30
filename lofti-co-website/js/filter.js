@@ -65,13 +65,14 @@ const heroes = {
             button: "Shop outerwear"
         },
         {
-            photo: "hero-sweaters.jpg",
-            alt: "Man in a black crewneck sweatshirt",
-            title: "Crewneck Sweatshirt",
-            line: "Heavyweight crewneck with a clean, plain front.",
-            product: "Crewneck Sweatshirt",
-            type: "Hoodies & sweaters",
-            button: "Shop hoodies and sweaters"
+            photo: "hero-white-tshirt.jpg",
+            alt: "Man in a boxy white t-shirt and gray shorts",
+            title: "Plain White T-Shirt",
+            line: "Basic cotton t-shirt with a boxy fit.",
+            product: "Plain White T-Shirt",
+            type: "T-shirts & tanks",
+            button: "Shop t-shirts and tanks",
+            lightText: true
         },
         {
             photo: "hero-hoodies.jpg",
