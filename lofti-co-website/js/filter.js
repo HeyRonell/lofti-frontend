@@ -39,6 +39,51 @@ const productTypes = [
     { name: "Sneakers", category: "Shoes", photo: "skate-shoes.jpg", words: ["sneaker", "running", "basketball", "skateboard", "slip-on", "reebok"] }
 ];
 
+// The wide picture for each tab. The name on the left must match the tab.
+// product: shows that product's price, straight from the database
+// type: the photo button to open when someone clicks the hero button
+// lightText: true for white words, for dark or bright pictures
+const heroes = {
+    "All clothing": {
+        photo: "hero-all.jpg",
+        alt: "Five friends in sweatshirts, t-shirts and jeans",
+        title: "Everyday clothes, made to mix",
+        line: "Hoodies, denim and sneakers you can wear on repeat.",
+        button: "Shop all clothing"
+    },
+    Tops: {
+        photo: "hero-tops.jpg",
+        alt: "Woman in sunglasses and a white puffer jacket",
+        title: "Puffer Jacket",
+        line: "Warm quilted jacket with a high collar.",
+        product: "Puffer Jacket",
+        type: "Outerwear",
+        button: "Shop outerwear"
+    },
+    Bottoms: {
+        photo: "hero-bottoms.jpg",
+        alt: "Man in light blue wide-leg jeans sitting on an orange box",
+        title: "Wide-Leg Jeans",
+        line: "Light wash denim with a wide leg.",
+        product: "Wide-Leg Jeans",
+        type: "Jeans",
+        button: "Shop jeans"
+    },
+    Shoes: {
+        photo: "hero-shoes.jpg",
+        alt: "Red running shoe on a red background",
+        title: "Running Shoes",
+        line: "Lightweight knit, ready for every mile.",
+        product: "Running Shoes",
+        type: "Sneakers",
+        button: "Shop sneakers",
+        lightText: true
+    }
+};
+
+// product prices by name, filled in by loadHeroPrices()
+const heroPrices = {};
+
 // category names by ID, like { 1: "Tops" }, filled in by loadCategories()
 const categoryNames = {};
 
@@ -51,6 +96,65 @@ function getType(product)
 
         return type.category === categoryNames[product.categoryId] && words.test(product.name);
     });
+}
+
+// shows the wide picture for one tab, or hides it if that tab doesn't have one
+function showHero(tabName)
+{
+    const section = document.getElementById('hero');
+    const hero = heroes[tabName];
+
+    section.classList.toggle('hidden', !hero);
+    if(!hero) return;
+
+    section.dataset.tab = tabName;
+    section.classList.toggle('light-text', hero.lightText === true);
+
+    const photo = document.getElementById('hero-photo');
+    photo.src = `images/${hero.photo}`;
+    photo.alt = hero.alt;
+
+    document.getElementById('hero-title').innerText = hero.title;
+    document.getElementById('hero-line').innerText = hero.line;
+
+    const price = heroPrices[hero.product];
+    document.getElementById('hero-price').innerText = price ? `$${price.toFixed(2)}` : "";
+
+    const button = document.getElementById('hero-button');
+    button.innerText = hero.button;
+    button.onclick = () => openHero(hero);
+}
+
+// gets the prices from the API, then shows the one for the tab that is open
+function loadHeroPrices()
+{
+    axios.get(`${config.baseUrl}/products`)
+        .then(response => {
+            response.data.forEach(product => heroPrices[product.name] = product.price);
+
+            // skip this if someone already left the shop page
+            const section = document.getElementById('hero');
+            if(section) showHero(section.dataset.tab);
+        })
+        .catch(() => {});   // no prices is fine, the picture still shows
+}
+
+// runs when someone clicks the button on the wide picture
+function openHero(hero)
+{
+    const button = [...document.querySelectorAll('#type-list button')]
+        .find(b => b.innerText === hero.type);
+
+    // open the type, unless it's already open
+    if(button && button.getAttribute('aria-pressed') !== "true") button.click();
+
+    scrollToClothes();
+}
+
+// moves down to the photo buttons and the clothes
+function scrollToClothes()
+{
+    document.getElementById('type-list').scrollIntoView();
 }
 
 // makes one tab for each category from the API, then the photo buttons

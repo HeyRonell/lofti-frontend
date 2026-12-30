@@ -4,6 +4,17 @@
         <button type="button" value="0" aria-pressed="true" onclick="setCategory(this)">All clothing</button>
     </div>
 
+    <!-- the wide picture; showHero() in filter.js fills it in for each tab -->
+    <section id="hero">
+        <img id="hero-photo" src="images/hero-all.jpg" alt="">
+        <div class="hero-text">
+            <h2 id="hero-title"></h2>
+            <p id="hero-line"></p>
+            <p id="hero-price"></p>
+            <button type="button" id="hero-button" class="btn btn-main"></button>
+        </div>
+    </section>
+
     <!-- the photo buttons are added by showTypes() in filter.js -->
     <div id="type-list" role="group" aria-label="Type of clothing"></div>
 

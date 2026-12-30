@@ -43,6 +43,8 @@ function loadHome()
 
     templateBuilder.build('home', {}, 'main', () => {
         loadColors();
+        showHero("All clothing");
+        loadHeroPrices();
 
         // the categories come first, because sorting products into types needs them
         categoryService.getAllCategories(loadCategories)
@@ -98,6 +100,7 @@ function setCategory(control)
 
     markChosen('category-list', control);
     showTypes(showAll ? undefined : name);
+    showHero(name);
     document.getElementById("results-title").innerText = name;
 
     productService.type = undefined;
@@ -116,6 +119,9 @@ function setType(control, type)
 
     productService.type = alreadyChosen ? undefined : type;
     productService.search();
+
+    // the wide picture is tall, so bring the clothes into view
+    if(!alreadyChosen) scrollToClothes();
 }
 
 // filters by color
