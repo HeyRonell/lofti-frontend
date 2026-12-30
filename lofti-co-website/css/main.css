@@ -511,6 +511,31 @@ main { flex: 1; }
 
 /* the featured rows on All clothing */
 .featured { margin-bottom: 72px; }
+/* the wide pictures above the rows reach both edges of the page */
+.divider
+{
+    position: relative;
+    margin: 0 -32px 2px;
+    background: var(--photo);
+    cursor: pointer;
+}
+.divider img { display: block; width: 100%; aspect-ratio: 3.1; object-fit: cover; }
+
+/* the name sits on the picture, which gets darker at the bottom so the words are easy to read */
+.divider .featured-title
+{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0 32px clamp(16px, 2vw, 32px);
+    background: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent 60%);
+    color: var(--white);
+    font-size: clamp(2rem, 3.6vw, 3.75rem);
+    line-height: 1.1;
+}
+
 .featured-title { margin-bottom: 16px; font-size: 1.5rem; }
 
 .featured-row
@@ -813,6 +838,10 @@ footer .wordmark { font-size: 1.25rem; color: var(--white); }
     #suggestions { width: 100%; max-height: 60vh; }
     #type-list { scroll-margin-top: 136px; }
     #hero { margin: 8px -16px 0; }
+    .divider { margin: 0 -16px 2px; }
+    .divider img { aspect-ratio: 2; }
+    .featured:first-child .divider img { object-position: 0; }    /* keeps the word Tops off the shirt print */
+    .divider .featured-title { padding: 0 16px 14px; }
     .hero-text { left: 16px; }
     #hero-controls { right: 16px; bottom: 16px; }
     #filter-panel { grid-template-columns: minmax(0, 1fr); }

@@ -353,6 +353,13 @@ function scrollToClothes()
 // how many products are in each featured row
 const featuredCount = 5;
 
+// the wide picture above each featured row, with the category's name on it
+const dividers = {
+    Tops: { photo: "divider-tops.jpg", alt: "Two people in black graphic t-shirts at night" },
+    Bottoms: { photo: "divider-bottoms.jpg", alt: "Three people on a bench in blue, black and white pants" },
+    Shoes: { photo: "divider-shoes.jpg", alt: "Beige sneaker on a wet street at night" }
+};
+
 // the All clothing page: one row of featured products for each category
 function showFeatured(products)
 {
@@ -369,10 +376,26 @@ function showFeatured(products)
         section.className = "featured";
         content.appendChild(section);
 
+        const header = document.createElement('div');
+        section.appendChild(header);
+
+        // clicking the picture opens the category too
+        const divider = dividers[name];
+        if(divider)
+        {
+            header.className = "divider";
+            header.addEventListener('click', () => openCategory(id));
+
+            const picture = document.createElement('img');
+            picture.src = `images/${divider.photo}`;
+            picture.alt = divider.alt;
+            header.appendChild(picture);
+        }
+
         const title = document.createElement('h2');
         title.className = "featured-title";
         title.innerText = name;
-        section.appendChild(title);
+        header.appendChild(title);
 
         const row = document.createElement('div');
         row.className = "featured-row";
