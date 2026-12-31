@@ -22,6 +22,10 @@
             <button type="button" class="hero-arrow" onclick="moveHero(1)" aria-label="Next picture">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </button>
+            <!-- shows a pause sign, or a play sign when paused -->
+            <button type="button" class="hero-arrow" id="hero-pause" onclick="toggleHeroPause()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
+            </button>
         </div>
     </section>
 

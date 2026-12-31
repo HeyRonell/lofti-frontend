@@ -45,8 +45,35 @@
     </main>
 
     <footer>
-        <span class="wordmark">Lofti <span>Co.</span></span>
-        <span>Tops, bottoms and shoes.</span>
+        <div class="footer-top">
+            <div>
+                <span class="wordmark">Lofti <span>Co.</span></span>
+                <p>Everyday clothes, made to mix.</p>
+            </div>
+            <nav aria-label="Footer">
+                <h2>Shop</h2>
+                <a href="#" onclick="loadHome();return false;">All clothing</a>
+                <a href="#" onclick="loadHome(undefined, 'Tops');return false;">Tops</a>
+                <a href="#" onclick="loadHome(undefined, 'Bottoms');return false;">Bottoms</a>
+                <a href="#" onclick="loadHome(undefined, 'Shoes');return false;">Shoes</a>
+            </nav>
+            <div>
+                <h2>Connect</h2>
+                <!-- these open in a new tab, so the store stays open -->
+                <div class="social">
+                    <a href="https://github.com/HeyRonell" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+                        <img src="images/github.svg" alt="">
+                    </a>
+                    <a href="https://www.linkedin.com/in/ronell-bautista/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+                        <img src="images/linkedin.svg" alt="">
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Lofti Clothing Capstone</span>
+            <span>Created by Ronell Bautista</span>
+        </div>
     </footer>
 
 

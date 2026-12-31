@@ -307,6 +307,9 @@ main { flex: 1; }
 
 #hero-dots { display: flex; }
 
+#hero-pause .play, #hero-pause.is-paused .pause { display: none; }
+#hero-pause.is-paused .play { display: inline; }
+
 /* the button is bigger than the dot, so it is easy to click */
 #hero-dots button { display: grid; place-items: center; width: 24px; height: 44px; }
 
@@ -840,17 +843,36 @@ main { flex: 1; }
 .toast-message.is-error { border-left-color: var(--red); }
 
 /* ---------- footer ---------- */
-footer
+footer { padding: 48px 32px 24px; background: var(--black); color: #c4c4cc; }
+
+.footer-top { display: flex; gap: 40px 96px; }
+.footer-top > :first-child { flex: 1; }
+
+footer .wordmark { font-size: 1.75rem; color: var(--white); }
+footer h2 { margin-bottom: 10px; font-size: 1rem; font-weight: 700; color: var(--white); }
+
+footer a { color: #c4c4cc; }
+footer a:hover { color: var(--white); }
+footer nav { display: grid; align-content: start; }
+footer nav a { padding: 4px 0; text-decoration: none; }
+footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.social { display: flex; gap: 8px; margin-left: -10px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.social a:hover { background: #33333a; }
+.social img { width: 24px; height: 24px; filter: invert(1); }    /* turns the black icons white */
+
+.footer-bottom
 {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    padding: 28px 32px;
-    background: var(--black);
-    color: #c4c4cc;
+    gap: 4px 24px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #45454d;
+    font-size: 0.875rem;
 }
-
-footer .wordmark { font-size: 1.25rem; color: var(--white); }
 
 /* ---------- small screens ---------- */
 @media (max-width: 860px)
@@ -895,7 +917,12 @@ footer .wordmark { font-size: 1.25rem; color: var(--white); }
 
     /* the words go under the picture, where there is room */
     #hero { background: none; }
+
+    /* keeps the page from jumping when the pictures change */
+    #hero:has(#hero-controls:not(.hidden)) { min-height: 508px; }
+
     #hero-photo { aspect-ratio: auto; height: 300px; object-position: 78% 15%; }
+    .at-edge #hero-photo { object-position: 100% 0; }
     #hero-controls { top: 244px; bottom: auto; }
     .hero-text { position: static; max-width: none; padding: 16px 16px 4px; }
     .light-text .hero-text h2, .light-text .hero-text p { color: var(--black); }
@@ -920,5 +947,13 @@ footer .wordmark { font-size: 1.25rem; color: var(--white); }
     .cart-item .photo { width: 88px; height: 118px; padding: 6px; }
     .fields > .half { grid-column: span 4; }
     .fields > .quarter { grid-column: span 2; }
-    footer { padding: 24px 16px; flex-wrap: wrap; gap: 8px; }
+    footer { padding: 36px 16px 20px; }
+    .footer-top { flex-wrap: wrap; gap: 28px 64px; }
+    .footer-top > :first-child { flex: 1 0 100%; }
+}
+
+/* small phones, where some titles need two lines */
+@media (max-width: 375px)
+{
+    #hero:has(#hero-controls:not(.hidden)) { min-height: 528px; }
 }

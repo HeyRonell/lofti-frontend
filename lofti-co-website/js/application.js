@@ -108,7 +108,8 @@ function showImageDetailForm(product, imageUrl)
 }
 
 // shows the shop page with every product, or just the ones that match a search
-function loadHome(searchText)
+// tabName is for the footer links, which open a category right away
+function loadHome(searchText, tabName)
 {
     // start fresh, so the filters on screen always match the products
     productService.clearFilters();
@@ -125,10 +126,15 @@ function loadHome(searchText)
 
         // the categories come first, because sorting products into types needs them
         categoryService.getAllCategories(loadCategories)
-            .then(() => productService.search());
+            .then(() => {
+                const tab = [...document.querySelectorAll('#category-list button')].find(b => b.innerText === tabName);
+
+                if(tab) tab.click();
+                else productService.search();
+            });
     });
 
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 // shows the profile page

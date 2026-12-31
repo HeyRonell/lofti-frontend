@@ -52,6 +52,31 @@ const heroes = {
             title: "Everyday clothes, made to mix",
             line: "Hoodies, denim and sneakers you can wear on repeat.",
             button: "Shop all clothing"
+        },
+        {
+            photo: "hero-friends.jpg",
+            alt: "Three friends in white tops, denim and baseball caps around an armchair",
+            title: "Better with friends",
+            line: "White tees and denim that go with everything.",
+            type: "T-shirts & tanks",
+            button: "Shop t-shirts and tanks",
+            atEdge: true
+        },
+        {
+            photo: "hero-soft-layers.jpg",
+            alt: "Two friends in button-front tops and ripped jeans",
+            title: "Soft tops, worn-in jeans",
+            line: "Easy denim for every kind of day.",
+            type: "Jeans",
+            button: "Shop jeans"
+        },
+        {
+            photo: "hero-street-style.jpg",
+            alt: "Four friends in bright layers with skateboards and a bike",
+            title: "Layer it your way",
+            line: "Jackets and coats with their own personality.",
+            type: "Outerwear",
+            button: "Shop outerwear"
         }
     ],
     Tops: [
@@ -75,11 +100,11 @@ const heroes = {
             lightText: true
         },
         {
-            photo: "hero-hoodies.jpg",
-            alt: "Woman in a green graphic hoodie sitting on a white chair",
-            title: "Graphic Hoodie",
-            line: "Heavyweight hoodie with an illustrated print.",
-            product: "Graphic Hoodie",
+            photo: "hero-black-hoodie.jpg",
+            alt: "Man pulling up the hood of a black hoodie",
+            title: "Black Logo Hoodie",
+            line: "Black pullover with a script chest logo.",
+            product: "Black Logo Hoodie",
             type: "Hoodies & sweaters",
             button: "Shop hoodies and sweaters"
         },
@@ -164,8 +189,9 @@ const heroes = {
         {
             photo: "hero-sandals.jpg",
             alt: "Man kicking one foot up in black sandals",
-            title: "Sandals and slides",
-            line: "Easy pairs for warm days.",
+            title: "Sport Sandals",
+            line: "Comfortable strappy sandals for summer.",
+            product: "Sport Sandals",
             type: "Sandals",
             button: "Shop sandals"
         },
@@ -217,6 +243,7 @@ function showHero(tabName, index = 0)
 
     section.dataset.tab = tabName;
     section.classList.toggle('light-text', hero.lightText === true);
+    section.classList.toggle('at-edge', hero.atEdge === true);   // the people are at the right edge
 
     const photo = document.getElementById('hero-photo');
     if(photo.getAttribute('src') !== `images/${hero.photo}`)
@@ -236,6 +263,56 @@ function showHero(tabName, index = 0)
     const button = document.getElementById('hero-button');
     button.innerText = hero.button;
     button.onclick = () => openHero(hero);
+
+    startHeroTimer();
+}
+
+// how long each picture stays up, in milliseconds (6000 is 6 seconds)
+const heroDelay = 6000;
+let heroTimer;
+
+// true after someone clicks pause, or if their computer is set to show less motion
+let heroPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// waits, then shows the next picture; every change starts the wait over
+function startHeroTimer()
+{
+    clearTimeout(heroTimer);
+    showHeroPause();
+
+    if(!heroPaused) heroTimer = setTimeout(autoMoveHero, heroDelay);
+}
+
+function autoMoveHero()
+{
+    const section = document.getElementById('hero');
+
+    // stop if they left the shop page, or if this tab only has one picture
+    if(!section || section.classList.contains('hidden') || heroes[section.dataset.tab].length < 2) return;
+
+    // wait longer if they are using the banner, or can't see it right now
+    const inUse = section.matches(':hover') || section.querySelector(':focus-visible');
+    const outOfView = document.hidden || section.getBoundingClientRect().bottom < 100 || document.querySelector('.modal');
+
+    if(inUse || outOfView) startHeroTimer();
+    else moveHero(1);
+}
+
+// the pause and play button
+function toggleHeroPause()
+{
+    heroPaused = !heroPaused;
+    startHeroTimer();
+}
+
+function showHeroPause()
+{
+    const button = document.getElementById('hero-pause');
+    button.classList.toggle('is-paused', heroPaused);
+    button.setAttribute('aria-label', heroPaused ? "Play the pictures" : "Pause the pictures");
+
+    // screen readers only read out the changes someone makes, not the automatic ones
+    document.querySelector('.hero-text').setAttribute('aria-live', heroPaused ? "polite" : "off");
 }
 
 // moves to the next picture (1) or the one before (-1)
