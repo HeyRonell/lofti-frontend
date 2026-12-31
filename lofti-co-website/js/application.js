@@ -137,6 +137,12 @@ function editProfile(fromCart = false)
     profileService.loadProfile(fromCart);
 }
 
+// opens the profile page at the order history
+function showOrderHistory()
+{
+    profileService.loadProfile(false, true);
+}
+
 // reads the profile form and saves it
 function saveProfile()
 {

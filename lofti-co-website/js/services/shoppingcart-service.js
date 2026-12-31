@@ -295,19 +295,12 @@ class ShoppingCartService {
             });
     }
 
-    // makes a random 11-digit number, like 13101976324, just for show
-    // the real order ID is saved in the database
-    makeOrderNumber()
-    {
-        return Math.floor(10000000000 + Math.random() * 90000000000);
-    }
-
     // builds the "Order placed" page
     loadOrderPage(order, purchased)
     {
         const contentDiv = this.startPage("Order placed");
 
-        this.addElement(contentDiv, "p", "order-number", `Your order number is #${this.makeOrderNumber()}.`);
+        this.addElement(contentDiv, "p", "order-number", `Your order number is #${ordersService.makeOrderNumber(order.orderId)}.`);
 
         const list = this.addElement(contentDiv, "div", "cart-items-list");
         purchased.items.forEach(item => {
@@ -322,6 +315,7 @@ class ShoppingCartService {
 
         const actions = this.addElement(contentDiv, "div", "cart-actions");
         this.addButton(actions, "btn btn-main", "Keep shopping", () => loadHome());
+        this.addButton(actions, "btn btn-quiet", "View order history", () => showOrderHistory());
 
         window.scrollTo(0, 0);
     }

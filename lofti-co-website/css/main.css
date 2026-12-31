@@ -716,6 +716,23 @@ main { flex: 1; }
 
 .order-number { margin: -12px 0 28px; }
 
+/* past orders, under the profile */
+#order-history { padding-top: 0; scroll-margin-top: 104px; }
+#order-history > h2 { margin-bottom: 16px; font-size: 1.5rem; }
+
+.order { border-top: 1px solid var(--line); }
+.order:last-child { border-bottom: 1px solid var(--line); }
+
+.order summary { display: flex; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; }
+.order summary::after { content: "+"; width: 20px; font-size: 1.5rem; line-height: 1; text-align: center; }
+.order[open] summary::after { content: "\2212"; }
+.order-info { display: grid; flex: 1; }
+.order-info span { color: var(--muted); }
+
+.order .cart-item { grid-template-columns: 88px minmax(0, 1fr) auto; }
+.order .cart-item .photo { width: 88px; height: 118px; }
+.order-address { padding: 16px 0 24px; border-top: 1px solid var(--line); }
+
 .empty { grid-column: 1 / -1; }
 .empty h2 { font-size: 1.25rem; margin-bottom: 8px; }
 .empty .btn { margin-top: 20px; }

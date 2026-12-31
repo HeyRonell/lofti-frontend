@@ -17,6 +17,7 @@ It's part of my solo capstone project for Year Up United's Software Career Pathw
 - **Filter** by color and price
 - **Fill a cart** that is still there the next time you log in
 - **Check out** and see your order confirmation
+- **Look back at past orders** under your profile
 - **Update your profile**, which sets your shipping address and the name in the greeting
 
 It works on phones, tablets and computers. The small animations turn off for people who prefer less motion.

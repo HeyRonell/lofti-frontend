@@ -8,7 +8,7 @@ class ProfileService
     fromCart = false;
 
     // GET /profile, then fills in the form
-    loadProfile(fromCart)
+    loadProfile(fromCart, showOrders = false)
     {
         this.fromCart = fromCart;
         const url = `${config.baseUrl}/profile`;
@@ -17,6 +17,7 @@ class ProfileService
              .then(response => {
                  const options = {
                      fromCart: fromCart,
+                     hasOrders: !fromCart,
                      saveText: fromCart ? "Save and return to cart" : "Save profile"
                  };
 
@@ -25,6 +26,11 @@ class ProfileService
                      document.querySelectorAll("#content input").forEach(input => {
                          input.value = response.data[input.id] ?? "";
                      });
+
+                     window.scrollTo(0, 0);
+
+                     // the order history goes under the form, but not in the middle of a checkout
+                     if(!fromCart) ordersService.loadOrders(showOrders);
                  });
              })
              .catch(error => {
