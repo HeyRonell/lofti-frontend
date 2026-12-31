@@ -143,6 +143,103 @@ function editProfile(fromCart = false)
     profileService.loadProfile(fromCart);
 }
 
+// opens the page about Ron, the developer
+function showAbout()
+{
+    templateBuilder.build('about', {}, 'main', () => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        markAboutMenu();
+        showPhotoDots();
+    });
+}
+
+// the family photos on the About me page: makes a dot for each photo
+function showPhotoDots()
+{
+    const photos = [...document.getElementById("family-slider").children];
+    const dots = document.querySelector(".slider-dots");
+
+    photos.forEach((photo, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Photo ${index + 1} of ${photos.length}`);
+        dot.onclick = () => showPhoto(index);
+        dots.append(dot);
+    });
+
+    markPhoto();
+}
+
+// which photo is showing, counting from 0
+function currentPhoto()
+{
+    const slider = document.getElementById("family-slider");
+    return Math.round(slider.scrollLeft / slider.clientWidth);
+}
+
+// slides to a photo
+function showPhoto(index)
+{
+    const slider = document.getElementById("family-slider");
+    const lessMovement = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    slider.scrollTo({ left: index * slider.clientWidth, behavior: lessMovement ? "instant" : "smooth" });
+}
+
+// the arrows; after the last photo it goes back to the first
+function movePhoto(step)
+{
+    const count = document.getElementById("family-slider").children.length;
+    showPhoto((currentPhoto() + step + count) % count);
+}
+
+// fills in the dot of the photo that is showing
+function markPhoto()
+{
+    document.querySelectorAll(".slider-dots button").forEach((dot, index) => {
+        dot.setAttribute("aria-pressed", index === currentPhoto());
+    });
+}
+
+// the About me menu: slides down to the section that was clicked
+function goToAbout(id)
+{
+    document.getElementById(id).scrollIntoView();
+}
+
+// "Show more" and "Show less" on the About me page
+function toggleStory(button)
+{
+    const story = document.getElementById(button.getAttribute("aria-controls"));
+    const isOpen = story.classList.toggle("open");
+    button.setAttribute("aria-expanded", isOpen);
+    button.textContent = isOpen ? "Show less" : "Show more";
+}
+
+// marks the section being read in the About me menu
+function markAboutMenu()
+{
+    const sections = [...document.querySelectorAll(".about-section")];
+    if (sections.length === 0) return;
+
+    // the menu sits just below the header, however tall it is
+    const headerHeight = document.querySelector("header").offsetHeight;
+    document.documentElement.style.setProperty("--header-height", `${headerHeight}px`);
+
+    // the last section that has reached the middle of the screen
+    let current = sections.findLast(section => section.getBoundingClientRect().top < window.innerHeight / 2) ?? sections[0];
+
+    // the bottom of the page is always the last section
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
+
+    document.querySelectorAll("#about-menu button").forEach((button, index) => {
+        if (sections[index] === current) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+    });
+}
+
+window.addEventListener("scroll", markAboutMenu, { passive: true });
+window.addEventListener("resize", markAboutMenu);
+
 // opens the profile page at the order history
 function showOrderHistory()
 {

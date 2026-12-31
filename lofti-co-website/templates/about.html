@@ -1,0 +1,103 @@
+<!-- the About me page; change any of the words here -->
+<div id="content" class="content-form about">
+  <!-- the side menu; it marks the section you are reading -->
+  <nav id="about-menu" aria-label="About me sections">
+    <button type="button" onclick="goToAbout('about-me')" aria-current="true">About Me</button>
+    <button type="button" onclick="goToAbout('inspiration')">My Inspiration</button>
+    <button type="button" onclick="goToAbout('motivation')">My Motivation</button>
+  </nav>
+
+  <div>
+    <section id="about-me" class="about-section">
+      <div class="about-top">
+        <img class="about-photo" src="images/about/ron.jpg" alt="Ron wearing round glasses and an olive polo">
+        <div>
+          <h1>Hi, I'm Ron.</h1>
+          <p class="about-intro">I'm the developer behind Lofti Co. This store is my solo capstone project for Year Up United's Software Career Pathway, where I focus on application development.</p>
+
+          <div class="about-links">
+            <a class="btn btn-main" href="https://github.com/HeyRonell" target="_blank" rel="noopener">See my GitHub</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/ronell-bautista/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-facts">
+        <div>
+          <h2>How I got here</h2>
+          <p>I'm originally from San Diego, and I moved to the Bay Area for this program. Before software, I studied marketing and worked with customers in restaurants, retail and healthcare support.</p>
+        </div>
+        <div>
+          <h2>What I built</h2>
+          <p>I built the store's API with Java, Spring Boot and MySQL. It handles the products, accounts, carts and orders. The website was written with Claude, an AI assistant, while I directed the design and tested each change.</p>
+        </div>
+        <div>
+          <h2>How I work</h2>
+          <p>I plan first. I like to settle the big decisions in writing before I write any code. I also value teamwork, inclusion and always learning something new.</p>
+        </div>
+        <div>
+          <h2>What's next</h2>
+          <p>I want to build applications for a living, especially mobile apps and games. My goal after the program is to land a developer job.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- my sisters -->
+    <section id="inspiration" class="about-section">
+      <div class="framed">
+        <div class="framed-photo">
+          <img src="images/about/sisters.jpg" alt="Ron between his two sisters, all making peace signs">
+          <h2>My Inspiration</h2>
+        </div>
+        <!-- the first sentence always shows; "Show more" opens the rest -->
+        <div class="framed-text">
+          <p class="framed-lead">My sisters have always been a great example in my life of how hard work and determination can achieve anything they set their mind to.</p>
+          <div class="framed-more" id="inspiration-more">
+            <div>
+              <p>I have seen only a handful of hardships they had to endure but know that they've had a million more to get to the life they live now. All while also supporting me and rooting for me to achieve greater things in life. I would like to express how grateful I am for having them, and for being the people that I aspire to catch up to.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline" aria-expanded="false" aria-controls="inspiration-more" onclick="toggleStory(this)">Show more</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- my parents -->
+    <section id="motivation" class="about-section">
+      <div class="framed">
+        <div class="framed-photo">
+          <!-- each photo, or pair of tall photos, is one slide and gets its own dot -->
+          <div class="slider" id="family-slider" tabindex="0" role="group" aria-label="Photos of my parents" onscroll="markPhoto()">
+            <img src="images/about/parents.jpg" alt="Ron's parents smiling at a restaurant table">
+            <div class="photo-pair">
+              <img src="images/about/christmas.jpg" alt="Ron and his mom beside a Christmas tree">
+              <img src="images/about/birthday.jpg" alt="Ron and his mom behind a birthday cake">
+            </div>
+            <img src="images/about/dad.jpg" alt="Ron and his dad with their arms around each other in the kitchen">
+          </div>
+          <h2>My Motivation</h2>
+          <!-- the arrows, with a dot for each photo -->
+          <div class="slider-controls">
+            <button type="button" class="hero-arrow" onclick="movePhoto(-1)" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div class="slider-dots"></div>
+            <button type="button" class="hero-arrow" onclick="movePhoto(1)" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="framed-text">
+          <p class="framed-lead">My hope and motivation is to give my parents all the support and nice things I promised them as a kid, so they can live the rest of their lives happily. Without them, I wouldn't be who I am today.</p>
+          <div class="framed-more" id="motivation-more">
+            <div class="side-by-side">
+              <p>My mom has given me more than she had growing up, whether it was the newest game that everyone wanted or my first car even before I got my license. All while supporting us both as a single mom for 8+ years. I love and appreciate her for all the sacrifices she's made, the tough love she had to use to raise me and the gray hair she has gotten stressing over me.</p>
+              <p>My dad was absent for a great amount of time. So much so that by the time he came back into my life, I had already changed as a person 3 times over. That being said, he is making a great effort to catch up on lost time and support me as much as he can. I appreciate him for wanting to spend time with me when I am there even if it's watching a show he knows nothing about and for supporting me when I want to take risks.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline" aria-expanded="false" aria-controls="motivation-more" onclick="toggleStory(this)">Show more</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

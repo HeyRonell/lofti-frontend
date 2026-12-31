@@ -186,7 +186,7 @@ header .cart
 }
 
 /* the line icons */
-header svg, #filter-button svg, #hero-controls svg
+header svg, #filter-button svg, #hero-controls svg, .slider-controls svg
 {
     width: 24px;
     height: 24px;
@@ -719,6 +719,62 @@ main { flex: 1; }
 
 .order-number { margin: -12px 0 28px; }
 
+/* the About me page */
+.about { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 64px; }
+
+/* the side menu stays in view while the page scrolls */
+#about-menu { position: sticky; top: calc(var(--header-height, 68px) + 32px); display: flex; flex-direction: column; align-self: start; }
+#about-menu button { padding: 10px 0 10px 16px; border: 0; border-left: 2px solid var(--line); background: none; color: var(--muted); text-align: left; }
+#about-menu button:hover { color: var(--black); }
+#about-menu [aria-current] { border-color: var(--red); color: var(--black); font-weight: 600; }
+
+.about-section { scroll-margin-top: calc(var(--header-height, 68px) + 32px); }
+.about-section + .about-section { margin-top: 112px; }
+
+/* family photos: a black frame around the picture and the words, with the title inside the picture */
+.framed { padding: 14px; border: 1px solid var(--black); }
+.framed-photo { position: relative; }
+.framed-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.framed-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, rgb(0 0 0 / 0.7), transparent 45%); pointer-events: none; }
+.framed h2 { position: absolute; bottom: 24px; left: 28px; z-index: 1; margin: 0; color: var(--white); font-size: clamp(1.75rem, 5vw, 3.5rem); line-height: 1; }
+
+/* photos side by side that slide across; the controls look like the ones on the header art */
+.slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slider > * { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* two tall photos on one slide */
+.photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.33%; aspect-ratio: 3 / 2; }
+.photo-pair img { height: 100%; aspect-ratio: auto; }
+
+.slider-controls { position: absolute; right: 24px; bottom: 24px; z-index: 1; display: flex; align-items: center; background: var(--white); }
+.slider-controls button { border: 0; padding: 0; background: none; color: var(--black); }
+.slider-controls .hero-arrow:hover { background: var(--black); color: var(--white); }
+.slider-dots { display: flex; }
+.slider-dots button { display: grid; place-items: center; width: 24px; height: 44px; }
+.slider-dots button::before { content: ""; width: 8px; height: 8px; border: 1px solid var(--black); border-radius: 50%; }
+.slider-dots button:hover::before, .slider-dots [aria-pressed=true]::before { background: var(--black); }
+
+.framed-text { padding: 36px 28px 26px; }
+.framed-text p { max-width: 680px; margin: 0; font-size: 1.125rem; line-height: 1.65; }
+.framed-text .framed-lead { max-width: none; font-size: 1.75rem; line-height: 1.35; text-wrap: pretty; }
+.framed-text .btn { margin-top: 24px; }
+
+/* the rest of the story, closed until "Show more" is clicked */
+.framed-more { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; }
+.framed-more > div { overflow: hidden; }
+.framed-more p { padding-top: 20px; }
+.side-by-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.framed-more.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+
+.about h1 { margin-bottom: 20px; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; }
+.about-intro { font-size: 1.25rem; line-height: 1.5; }
+.about-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 48px; margin-bottom: 56px; }
+.about-photo { order: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.about-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; padding-top: 40px; border-top: 1px solid var(--black); }
+.about-facts h2 { margin-bottom: 10px; font-size: 1.375rem; }
+.about-facts p { line-height: 1.6; }
+
 /* past orders, under the profile */
 #order-history { padding-top: 0; scroll-margin-top: 104px; }
 #order-history > h2 { margin-bottom: 16px; font-size: 1.5rem; }
@@ -854,8 +910,8 @@ footer h2 { margin-bottom: 10px; font-size: 1rem; font-weight: 700; color: var(-
 footer a { color: #c4c4cc; }
 footer a:hover { color: var(--white); }
 footer nav { display: grid; align-content: start; }
-footer nav a { padding: 4px 0; text-decoration: none; }
-footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+footer nav a, .about-link { padding: 4px 0; text-decoration: none; }
+footer nav a:hover, .about-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .social { display: flex; gap: 8px; margin-left: -10px; }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
@@ -885,6 +941,13 @@ footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
     .account { margin-left: auto; }
     #suggestions { width: 100%; max-height: 60vh; }
     #type-list { scroll-margin-top: 136px; }
+
+    /* the About me menu becomes a row under the header */
+    .about { display: block; }
+    #about-menu { top: var(--header-height, 115px); z-index: 5; flex-direction: row; gap: 20px; margin-bottom: 28px; background: var(--white); }
+    #about-menu button { padding: 12px 0 10px; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .about-section { scroll-margin-top: calc(var(--header-height, 115px) + 68px); }
+    .about-section + .about-section { margin-top: 72px; }
     #hero { margin: 8px -16px 0; }
     .divider { margin: 0 -16px 2px; }
     .divider img { aspect-ratio: 2; }
@@ -909,6 +972,26 @@ footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
     /* the name already goes to the shop, so save the space */
     #links a:first-child:not(:last-child) { display: none; }
+
+    /* no room for About me when logged in, but it is in the footer too */
+    #links a:nth-child(3) { display: none; }
+
+    .about-intro { font-size: 1.125rem; }
+    .about-links { margin-top: 24px; }
+    .about-top { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 40px; }
+    .about-photo { order: 0; }
+    .about-facts { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+    #about-menu { gap: 16px; }
+    .framed { padding: 8px; }
+    .framed h2 { bottom: 16px; left: 14px; }
+    .framed-photo:has(.slider-controls) h2 { bottom: 60px; }
+    .framed-photo:has(.slider-controls)::after { bottom: 44px; }
+    .slider-controls { position: static; justify-content: center; }
+    .framed-text { padding: 24px 14px 16px; }
+    .framed-text p { font-size: 1rem; }
+    .side-by-side { grid-template-columns: minmax(0, 1fr); }
+    .framed-text .framed-lead { font-size: 1.375rem; }
+    #about-menu button { font-size: 0.875rem; }
     .username { display: none; }
     header .cart svg { display: none; }
 
