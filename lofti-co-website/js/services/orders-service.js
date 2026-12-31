@@ -50,23 +50,43 @@ class OrdersService
     buildOrder(parent, details, isOpen)
     {
         const { order, products, total } = details;
+        const orderNumber = this.makeOrderNumber(order.orderId);
 
-        const box = cartService.addElement(parent, "details", "order");
-        box.open = isOpen;
+        const box = cartService.addElement(parent, "div", "order");
 
-        const top = cartService.addElement(box, "summary");
+        // the top line is a button, so it works with the keyboard too
+        const heading = cartService.addElement(box, "h3");
+        const top = cartService.addElement(heading, "button");
+        top.type = "button";
+        top.setAttribute("aria-expanded", isOpen);
+        top.setAttribute("aria-controls", `order-${orderNumber}`);
+        top.onclick = () => this.toggleOrder(top);
+
         const info = cartService.addElement(top, "span", "order-info");
         cartService.addElement(info, "strong", "", this.formatDate(order.date));
-        cartService.addElement(info, "span", "", `Order #${this.makeOrderNumber(order.orderId)}`);
+        cartService.addElement(info, "span", "", `Order #${orderNumber}`);
         cartService.addElement(top, "span", "price", `$${total.toFixed(2)}`);
+
+        // this part slides open; the animation is in animations.css
+        const slide = cartService.addElement(box, "div", isOpen ? "order-details open" : "order-details");
+        slide.id = `order-${orderNumber}`;
+        const list = cartService.addElement(slide, "div");
 
         products.forEach(item => {
             // show the price they paid, even if the product costs more or less now
             const product = { ...item.product, price: item.salesPrice };
-            cartService.buildItem({ product: product, quantity: item.quantity, lineTotal: item.lineTotal }, box);
+            cartService.buildItem({ product: product, quantity: item.quantity, lineTotal: item.lineTotal }, list);
         });
 
-        cartService.addElement(box, "p", "order-address", `Sent to ${cartService.formatAddress(order)}`);
+        cartService.addElement(list, "p", "order-address", `Sent to ${cartService.formatAddress(order)}`);
+    }
+
+    // opens or closes one order
+    toggleOrder(button)
+    {
+        const isOpen = button.getAttribute("aria-expanded") === "false";
+        button.setAttribute("aria-expanded", isOpen);
+        document.getElementById(button.getAttribute("aria-controls")).classList.toggle("open", isOpen);
     }
 
     // turns 2026-12-30T16:20:00 into December 30, 2026

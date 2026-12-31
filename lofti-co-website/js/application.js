@@ -156,47 +156,48 @@ function showAbout()
 // the family photos on the About me page: makes a dot for each photo
 function showPhotoDots()
 {
-    const photos = [...document.getElementById("family-slider").children];
-    const dots = document.querySelector(".slider-dots");
+    document.querySelectorAll(".slider").forEach(slider => {
+        const dots = slider.parentElement.querySelector(".slider-dots");
+        const count = slider.children.length;
 
-    photos.forEach((photo, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", `Photo ${index + 1} of ${photos.length}`);
-        dot.onclick = () => showPhoto(index);
-        dots.append(dot);
+        for (let index = 0; index < count; index++) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", `Photo ${index + 1} of ${count}`);
+            dot.onclick = () => showPhoto(slider, index);
+            dots.append(dot);
+        }
+
+        markPhoto(slider);
     });
-
-    markPhoto();
 }
 
 // which photo is showing, counting from 0
-function currentPhoto()
+function currentPhoto(slider)
 {
-    const slider = document.getElementById("family-slider");
     return Math.round(slider.scrollLeft / slider.clientWidth);
 }
 
 // slides to a photo
-function showPhoto(index)
+function showPhoto(slider, index)
 {
-    const slider = document.getElementById("family-slider");
     const lessMovement = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     slider.scrollTo({ left: index * slider.clientWidth, behavior: lessMovement ? "instant" : "smooth" });
 }
 
 // the arrows; after the last photo it goes back to the first
-function movePhoto(step)
+function movePhoto(button, step)
 {
-    const count = document.getElementById("family-slider").children.length;
-    showPhoto((currentPhoto() + step + count) % count);
+    const slider = button.closest(".framed-photo").querySelector(".slider");
+    const count = slider.children.length;
+    showPhoto(slider, (currentPhoto(slider) + step + count) % count);
 }
 
 // fills in the dot of the photo that is showing
-function markPhoto()
+function markPhoto(slider)
 {
-    document.querySelectorAll(".slider-dots button").forEach((dot, index) => {
-        dot.setAttribute("aria-pressed", index === currentPhoto());
+    slider.parentElement.querySelectorAll(".slider-dots button").forEach((dot, index) => {
+        dot.setAttribute("aria-pressed", index === currentPhoto(slider));
     });
 }
 
@@ -204,6 +205,16 @@ function markPhoto()
 function goToAbout(id)
 {
     document.getElementById(id).scrollIntoView();
+}
+
+// the four titles on the About me page: opens the one that was clicked and closes the others
+function toggleFact(button)
+{
+    document.querySelectorAll(".about-facts button").forEach(title => {
+        const isOpen = title === button && title.getAttribute("aria-expanded") === "false";
+        title.setAttribute("aria-expanded", isOpen);
+        document.getElementById(title.getAttribute("aria-controls")).classList.toggle("open", isOpen);
+    });
 }
 
 // "Show more" and "Show less" on the About me page

@@ -10,7 +10,9 @@
   <div>
     <section id="about-me" class="about-section">
       <div class="about-top">
-        <img class="about-photo" src="images/about/ron.jpg" alt="Ron wearing round glasses and an olive polo">
+        <div class="framed about-photo">
+          <img src="images/about/ron.jpg" alt="Ron wearing round glasses and an olive polo">
+        </div>
         <div>
           <h1>Hi, I'm Ron.</h1>
           <p class="about-intro">I'm the developer behind Lofti Co. This store is my solo capstone project for Year Up United's Software Career Pathway, where I focus on application development.</p>
@@ -22,22 +24,39 @@
         </div>
       </div>
 
+      <!-- click a title to open it; only one is open at a time -->
       <div class="about-facts">
         <div>
-          <h2>How I got here</h2>
-          <p>I'm originally from San Diego, and I moved to the Bay Area for this program. Before software, I studied marketing and worked with customers in restaurants, retail and healthcare support.</p>
+          <h2><button type="button" aria-expanded="true" aria-controls="got-here" onclick="toggleFact(this)"><span>How I got here</span></button></h2>
+          <div class="fact-text open" id="got-here">
+            <div>
+              <p>I'm originally from San Diego and moved to the Bay Area for Year Up United, knowing nothing about code. Before this program, I studied marketing and worked in customer service across restaurants, retail, and healthcare.</p>
+            </div>
+          </div>
         </div>
         <div>
-          <h2>What I built</h2>
-          <p>I built the store's API with Java, Spring Boot and MySQL. It handles the products, accounts, carts and orders. The website was written with Claude, an AI assistant, while I directed the design and tested each change.</p>
+          <h2><button type="button" aria-expanded="false" aria-controls="built" onclick="toggleFact(this)"><span>What I built</span></button></h2>
+          <div class="fact-text" id="built">
+            <div>
+              <p>The front end was written with Claude Code, while I directed the design and tested each change. I worked on implementing and updating changes in the back end with provided starter code, using Java, Spring Boot and MySQL.</p>
+            </div>
+          </div>
         </div>
         <div>
-          <h2>How I work</h2>
-          <p>I plan first. I like to settle the big decisions in writing before I write any code. I also value teamwork, inclusion and always learning something new.</p>
+          <h2><button type="button" aria-expanded="false" aria-controls="work" onclick="toggleFact(this)"><span>How I work</span></button></h2>
+          <div class="fact-text" id="work">
+            <div>
+              <p>I plan first. I like to settle the big decisions in writing before I write any code. I also value teamwork, inclusion and always learning something new.</p>
+            </div>
+          </div>
         </div>
         <div>
-          <h2>What's next</h2>
-          <p>I want to build applications for a living, especially mobile apps and games. My goal after the program is to land a developer job.</p>
+          <h2><button type="button" aria-expanded="false" aria-controls="next" onclick="toggleFact(this)"><span>What's next</span></button></h2>
+          <div class="fact-text" id="next">
+            <div>
+              <p>I want to build applications that others can find enjoyment in, whether it's productivity apps or games. My goal after the program is to land a job in application development.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -46,8 +65,22 @@
     <section id="inspiration" class="about-section">
       <div class="framed">
         <div class="framed-photo">
-          <img src="images/about/sisters.jpg" alt="Ron between his two sisters, all making peace signs">
+          <!-- each photo, or pair of tall photos, is one slide and gets its own dot -->
+          <div class="slider" tabindex="0" role="group" aria-label="Photos of my sisters" onscroll="markPhoto(this)">
+            <img src="images/about/sisters.jpg" alt="Ron between his two sisters, all making peace signs">
+            <img src="images/about/sister.jpg" alt="Ron and one of his sisters smiling at a restaurant table">
+          </div>
           <h2>My Inspiration</h2>
+          <!-- the arrows, with a dot for each photo -->
+          <div class="slider-controls">
+            <button type="button" class="hero-arrow" onclick="movePhoto(this, -1)" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div class="slider-dots"></div>
+            <button type="button" class="hero-arrow" onclick="movePhoto(this, 1)" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
         <!-- the first sentence always shows; "Show more" opens the rest -->
         <div class="framed-text">
@@ -66,8 +99,7 @@
     <section id="motivation" class="about-section">
       <div class="framed">
         <div class="framed-photo">
-          <!-- each photo, or pair of tall photos, is one slide and gets its own dot -->
-          <div class="slider" id="family-slider" tabindex="0" role="group" aria-label="Photos of my parents" onscroll="markPhoto()">
+          <div class="slider" tabindex="0" role="group" aria-label="Photos of my parents" onscroll="markPhoto(this)">
             <img src="images/about/parents.jpg" alt="Ron's parents smiling at a restaurant table">
             <div class="photo-pair">
               <img src="images/about/christmas.jpg" alt="Ron and his mom beside a Christmas tree">
@@ -78,11 +110,11 @@
           <h2>My Motivation</h2>
           <!-- the arrows, with a dot for each photo -->
           <div class="slider-controls">
-            <button type="button" class="hero-arrow" onclick="movePhoto(-1)" aria-label="Previous photo">
+            <button type="button" class="hero-arrow" onclick="movePhoto(this, -1)" aria-label="Previous photo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
             </button>
             <div class="slider-dots"></div>
-            <button type="button" class="hero-arrow" onclick="movePhoto(1)" aria-label="Next photo">
+            <button type="button" class="hero-arrow" onclick="movePhoto(this, 1)" aria-label="Next photo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>

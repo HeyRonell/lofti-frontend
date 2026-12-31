@@ -760,20 +760,29 @@ main { flex: 1; }
 .framed-text .btn { margin-top: 24px; }
 
 /* the rest of the story, closed until "Show more" is clicked */
-.framed-more { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; }
-.framed-more > div { overflow: hidden; }
+.framed-more, .fact-text, .order-details { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; }
+.framed-more > div, .fact-text > div, .order-details > div { overflow: hidden; }
 .framed-more p { padding-top: 20px; }
 .side-by-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.framed-more.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.framed-more.open, .fact-text.open, .order-details.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
 
 .about h1 { margin-bottom: 20px; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; }
 .about-intro { font-size: 1.25rem; line-height: 1.5; }
 .about-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 48px; margin-bottom: 56px; }
-.about-photo { order: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.about-photo { order: 1; background: var(--white); box-shadow: 12px 12px 0 var(--red); }    /* the red edge */
+.about-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .about-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; padding-top: 40px; border-top: 1px solid var(--black); }
-.about-facts h2 { margin-bottom: 10px; font-size: 1.375rem; }
-.about-facts p { line-height: 1.6; }
+
+/* the four titles that open and close; the open one has a red line under it */
+.about-facts { border-top: 1px solid var(--black); }
+.about-facts > div { border-bottom: 1px solid var(--line); }
+.about-facts h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.about-facts button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 18px 0 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.about-facts button::after { content: "+"; transform: translateY(-4px); width: 20px; font-size: 1.625rem; font-weight: 400; line-height: 1; text-align: center; }
+.about-facts [aria-expanded=true]::after { content: "\2212"; }
+.about-facts span { padding-bottom: 5px; background: linear-gradient(var(--red), var(--red)) left bottom / 0 2px no-repeat; }
+.about-facts [aria-expanded=true] span { background-size: 100% 2px; }
+.about-facts p { max-width: 660px; margin: 0; padding: 6px 0 24px; font-size: 1.0625rem; line-height: 1.65; }
 
 /* past orders, under the profile */
 #order-history { padding-top: 0; scroll-margin-top: 104px; }
@@ -782,11 +791,18 @@ main { flex: 1; }
 .order { border-top: 1px solid var(--line); }
 .order:last-child { border-bottom: 1px solid var(--line); }
 
-.order summary { display: flex; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; }
-.order summary::after { content: "+"; width: 20px; font-size: 1.5rem; line-height: 1; text-align: center; }
-.order[open] summary::after { content: "\2212"; }
-.order-info { display: grid; flex: 1; }
+#order-history > h2 + .order { border-top-color: var(--black); }
+
+.order h3 { margin: 0; font-size: 1rem; }
+.order h3 button { display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 0; border: 0; background: none; color: inherit; font-weight: 400; text-align: left; }
+.order h3 button::after { content: "+"; width: 20px; font-size: 1.625rem; line-height: 1; text-align: center; }
+.order [aria-expanded=true]::after { content: "\2212"; }
+.order-info { display: grid; flex: 1; gap: 4px; justify-items: start; }
 .order-info span { color: var(--muted); }
+
+/* an open order has a red line under its date, like the titles on the About page */
+.order-info strong { padding-bottom: 3px; font-size: 1.125rem; background: linear-gradient(var(--red), var(--red)) left bottom / 0 2px no-repeat; }
+.order [aria-expanded=true] strong { background-size: 100% 2px; }
 
 .order .cart-item { grid-template-columns: 88px minmax(0, 1fr) auto; }
 .order .cart-item .photo { width: 88px; height: 118px; }
@@ -979,8 +995,9 @@ footer nav a:hover, .about-link:hover { text-decoration: underline; text-underli
     .about-intro { font-size: 1.125rem; }
     .about-links { margin-top: 24px; }
     .about-top { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 40px; }
-    .about-photo { order: 0; }
-    .about-facts { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+    .about-photo { order: 0; box-shadow: 8px 8px 0 var(--red); }
+    .about-facts h2 { font-size: 1.25rem; }
+    .about-facts p { font-size: 1rem; }
     #about-menu { gap: 16px; }
     .framed { padding: 8px; }
     .framed h2 { bottom: 16px; left: 14px; }

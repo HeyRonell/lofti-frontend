@@ -33,8 +33,9 @@
     animation: open 0.35s ease-out;
 }
 
-/* "Show more" on the About page slides the rest of the story open */
-.framed-more { transition: grid-template-rows 0.5s ease, opacity 0.5s ease, visibility 0.5s; }
+/* "Show more", the four titles on the About page and past orders slide open */
+.framed-more, .fact-text, .order-details { transition: grid-template-rows 0.5s ease, opacity 0.5s ease, visibility 0.5s; }
+.about-facts span, .order-info strong { transition: background-size 0.5s ease; }
 
 /* the cart number pops when something is added */
 #cart-items.pop { animation: pop 0.4s ease-out; }
@@ -66,6 +67,6 @@
 @media (prefers-reduced-motion: reduce)
 {
     .hero-old, .hero-text, #suggestions, #filter-panel, #cart-items { animation-duration: 0.01ms !important; }
-    .photo img, .type-photo img, .framed-more { transition: none !important; }
+    .photo img, .type-photo img, .framed-more, .fact-text, .order-details, .about-facts span, .order-info strong { transition: none !important; }
     .product .photo:hover img, #type-list button:hover .type-photo img { transform: none !important; }
 }
