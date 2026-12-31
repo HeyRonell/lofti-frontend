@@ -22,6 +22,17 @@ function showSignUpForm()
     });
 }
 
+// the Show and Hide buttons; each one only changes the password box it sits in
+function togglePassword(button)
+{
+    const box = button.closest(".password-field").querySelector("input");
+    const show = box.type === "password";
+
+    box.type = show ? "text" : "password";
+    button.textContent = show ? "Hide" : "Show";
+    button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+}
+
 // shows a message inside the sign-up form
 function showSignUpMessage(text, isError)
 {

@@ -872,6 +872,16 @@ main { flex: 1; }
 .btn-close { opacity: 1; filter: brightness(0); }
 .modal-body { padding: 0 24px; }
 .modal-body .form-control { margin-bottom: 16px; }
+
+/* the Show and Hide button inside the password boxes */
+.password-field { position: relative; margin-bottom: 16px; }
+.password-field .form-control { margin-bottom: 0; padding-right: 76px; }
+.show-password { position: absolute; top: 0; right: 0; height: 100%; padding: 0 16px; border: 0; background: none; color: var(--black); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.show-password:hover { color: var(--red-dark); }
+
+/* Edge adds its own show button that comes and goes, so turn that one off */
+input::-ms-reveal, input::-ms-clear { display: none; }
+
 .modal-body p { margin: 0; }
 .modal-body p .btn-quiet { padding-left: 4px; }
 
