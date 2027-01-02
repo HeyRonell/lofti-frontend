@@ -39,6 +39,8 @@
 
 /* the red line under a size draws in, and the sizes nudge if none was picked */
 .sizes button::after { transition: width 0.25s ease; }
+.size-list .size-slide { transition: grid-template-rows 0.35s ease, opacity 0.35s ease, visibility 0.35s; }
+.size-toggle span { transition: background-size 0.35s ease; }
 .sizes.is-missing { animation: nudge 0.35s ease; }
 @keyframes nudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
@@ -72,6 +74,6 @@
 @media (prefers-reduced-motion: reduce)
 {
     .hero-old, .hero-text, #suggestions, #filter-panel, #cart-items, .sizes { animation-duration: 0.01ms !important; }
-    .photo img, .type-photo img, .framed-more, .fact-text, .order-details, .about-facts span, .order-info strong, .sizes button::after { transition: none !important; }
+    .photo img, .type-photo img, .framed-more, .fact-text, .order-details, .about-facts span, .order-info strong, .sizes button::after, .size-list .size-slide, .size-toggle span { transition: none !important; }
     .product .photo:hover img, #type-list button:hover .type-photo img { transform: none !important; }
 }

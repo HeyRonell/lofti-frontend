@@ -160,7 +160,11 @@ class ProductService {
 
                      // products with sizes need one picked before they can go in the cart
                      product.sizes = getSizes(product);
-                     product.buttonText = product.sizes.length > 0 ? "Choose a size" : "Add to cart";
+                     product.sizeStyle = hasSizeList(product) ? "size-list" : "";
+
+                     // a list already says "Choose a size" above the button
+                     const askFirst = product.sizes.length > 0 && !hasSizeList(product);
+                     product.buttonText = askFirst ? "Choose a size" : "Add to cart";
                  })
 
                  const count = data.products.length;

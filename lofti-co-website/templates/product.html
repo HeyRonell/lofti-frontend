@@ -8,10 +8,16 @@
     <p class="price">${{displayPrice}}</p>
     <p class="description">{{description}}</p>
     <!-- the sizes come from sizes.js; this is hidden if the product doesn't have any -->
-    <div class="sizes" role="group" aria-label="Size for {{name}}">
-        {{#sizes}}
-        <button type="button" aria-pressed="false" onclick="pickSize(this)">{{size}}</button>
-        {{/sizes}}
+    <div class="size-picker {{sizeStyle}}">
+        <!-- only shows when there are a lot of sizes, like pants and shoes -->
+        <button type="button" class="size-toggle" aria-expanded="false" onclick="toggleSizes(this)"><span>Choose a size</span></button>
+        <div class="size-slide">
+            <div class="sizes" role="group" aria-label="Size for {{name}}">
+                {{#sizes}}
+                <button type="button" aria-pressed="false" onclick="pickSize(this)">{{size}}</button>
+                {{/sizes}}
+            </div>
+        </div>
     </div>
     <div class="add-button">
         <button type="button" class="btn btn-outline" onclick="cartService.addToCart({{productId}}, this)">{{buttonText}}</button>

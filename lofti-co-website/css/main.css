@@ -598,8 +598,9 @@ main { flex: 1; }
 .description { margin-top: 2px; font-size: 0.9375rem; }
 
 /* the sizes, with a red line under the one that was picked */
-.sizes { display: flex; justify-content: space-between; max-width: 260px; margin-top: auto; padding-top: 8px; }
-.sizes:not(:has(button)) { display: none; }
+.size-picker { margin-top: auto; }
+.size-picker:not(:has(.sizes button)), .size-toggle { display: none; }
+.sizes { display: flex; justify-content: space-between; max-width: 260px; padding-top: 8px; }
 .sizes button { min-width: 24px; padding: 8px 0; border: 0; background: none; color: var(--muted); font-size: 0.9375rem; text-align: center; }
 .sizes button:hover { color: var(--black); }
 .sizes button::after { content: ""; display: block; width: 0; height: 2px; margin: 3px auto 0; background: var(--red); }
@@ -608,9 +609,23 @@ main { flex: 1; }
 .sizes.is-missing button { color: var(--red-dark); font-weight: 600; }
 
 .add-button { margin-top: auto; }
-.sizes:has(button) + .add-button { margin-top: 0; }
+.size-picker:has(.sizes button) + .add-button { margin-top: 0; }
 .product .btn { width: 100%; margin-top: 14px; }
-.sizes:has(button) + .add-button .btn { margin-top: 8px; }
+.size-picker:has(.sizes button) + .add-button .btn { margin-top: 8px; }
+
+/* when there are a lot of sizes, they open under a title; the other cards in the row stay still */
+.content:has(.size-list) .description, .featured-row:has(.size-list) .description { min-height: 2.9em; }
+.content:has(.size-list) .size-picker, .featured-row:has(.size-list) .size-picker { margin-top: 3px; }
+.product .size-picker.size-list { margin-top: 10px !important; }
+.size-list .size-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 0 8px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--black); font-size: 0.9375rem; font-weight: 600; text-align: left; }
+.size-toggle::after { content: "+"; width: 20px; font-size: 1.375rem; font-weight: 400; line-height: 1; text-align: center; }
+.size-toggle[aria-expanded=true]::after { content: "\2212"; }
+.size-toggle span { padding-bottom: 3px; background: linear-gradient(var(--red), var(--red)) left bottom / 0 2px no-repeat; }
+.size-toggle.is-picked span { background-size: 100% 2px; }
+.size-list .size-slide { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; }
+.size-list.is-open .size-slide { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.size-list .sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 0 6px; max-width: none; overflow: hidden; padding-top: 0; }
+.size-list .sizes button { justify-self: start; min-width: 30px; }
 
 /* ---------- buttons ---------- */
 .btn
