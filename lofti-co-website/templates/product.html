@@ -7,8 +7,14 @@
     <h2>{{name}}</h2>
     <p class="price">${{displayPrice}}</p>
     <p class="description">{{description}}</p>
+    <!-- the sizes come from sizes.js; this is hidden if the product doesn't have any -->
+    <div class="sizes" role="group" aria-label="Size for {{name}}">
+        {{#sizes}}
+        <button type="button" aria-pressed="false" onclick="pickSize(this)">{{size}}</button>
+        {{/sizes}}
+    </div>
     <div class="add-button">
-        <button type="button" class="btn btn-outline" onclick="cartService.addToCart({{productId}}, this)">Add to cart</button>
+        <button type="button" class="btn btn-outline" onclick="cartService.addToCart({{productId}}, this)">{{buttonText}}</button>
     </div>
 </article>
 {{/products}}

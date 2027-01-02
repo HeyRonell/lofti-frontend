@@ -13,10 +13,22 @@ class ShoppingCartService {
     // where the order will be sent, loaded from the user's profile
     profile = {};
 
-    // POST /cart/products/{id}
-    addToCart(productId, button)
+    // the URL for one item in the cart, like /cart/products/8?size=M
+    getItemUrl(productId, size)
     {
         const url = `${config.baseUrl}/cart/products/${productId}`;
+        return size ? `${url}?size=${encodeURIComponent(size)}` : url;
+    }
+
+    // POST /cart/products/{id}, with the size that was picked
+    addToCart(productId, button)
+    {
+        const card = button?.closest(".product");
+
+        // stop here if they still need to pick a size
+        if(card && isMissingSize(card)) return;
+
+        const url = this.getItemUrl(productId, card ? getPickedSize(card) : "");
 
         axios.post(url, {})
             .then(response => {
@@ -162,7 +174,11 @@ class ShoppingCartService {
 
         const details = this.addElement(row, "div");
         this.addElement(details, "h2", "", item.product.name);
-        this.addElement(details, "p", "color", item.product.subCategory);
+
+        // the color and the size, like "Green, size M"; leaves out any that are blank
+        const size = item.size ? `size ${item.size}` : "";
+        this.addElement(details, "p", "color", [item.product.subCategory, size].filter(part => part).join(", "));
+
         this.addElement(details, "p", "", `${item.quantity} × $${item.product.price.toFixed(2)}`);
 
         this.addElement(row, "span", "price", `$${item.lineTotal.toFixed(2)}`);
@@ -173,21 +189,22 @@ class ShoppingCartService {
     buildQuantity(item, parent)
     {
         const id = item.product.productId;
-        const name = item.product.name;
+        const size = item.size ?? "";
+        const name = size ? `${item.product.name}, size ${size}` : item.product.name;
         const controls = this.addElement(parent, "div", "quantity");
 
-        const minus = this.addButton(controls, "", "−", () => this.updateQuantity(id, item.quantity - 1, minus.id));
-        minus.id = `minus-${id}`;
+        const minus = this.addButton(controls, "", "−", () => this.updateQuantity(id, size, item.quantity - 1, minus.id));
+        minus.id = `minus-${id}${size}`;
         minus.disabled = item.quantity <= 1;
         minus.setAttribute("aria-label", `One less ${name}`);
 
         this.addElement(controls, "span", "", item.quantity);
 
-        const plus = this.addButton(controls, "", "+", () => this.updateQuantity(id, item.quantity + 1, plus.id));
-        plus.id = `plus-${id}`;
+        const plus = this.addButton(controls, "", "+", () => this.updateQuantity(id, size, item.quantity + 1, plus.id));
+        plus.id = `plus-${id}${size}`;
         plus.setAttribute("aria-label", `One more ${name}`);
 
-        const remove = this.addButton(parent, "btn btn-quiet remove", "Remove", () => this.removeFromCart(id));
+        const remove = this.addButton(parent, "btn btn-quiet remove", "Remove", () => this.removeFromCart(id, size));
         remove.setAttribute("aria-label", `Remove ${name}`);
     }
 
@@ -239,9 +256,9 @@ class ShoppingCartService {
     }
 
     // PUT /cart/products/{id} with the new quantity
-    updateQuantity(productId, quantity, buttonId)
+    updateQuantity(productId, size, quantity, buttonId)
     {
-        const url = `${config.baseUrl}/cart/products/${productId}`;
+        const url = this.getItemUrl(productId, size);
 
         axios.put(url, { quantity: quantity })
             .then(response => {
@@ -257,10 +274,10 @@ class ShoppingCartService {
             });
     }
 
-    // takes one product out of the cart, whatever its quantity
-    removeFromCart(productId)
+    // takes one product in one size out of the cart, whatever its quantity
+    removeFromCart(productId, size)
     {
-        const url = `${config.baseUrl}/cart/products/${productId}`;
+        const url = this.getItemUrl(productId, size);
 
         axios.delete(url)
             .then(response => {

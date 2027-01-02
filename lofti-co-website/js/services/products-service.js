@@ -157,6 +157,10 @@ class ProductService {
                      product.description = product.description ?? "";
                      product.subCategory = product.subCategory ?? "";
                      product.colorValue = colors[product.subCategory] ?? "transparent";
+
+                     // products with sizes need one picked before they can go in the cart
+                     product.sizes = getSizes(product);
+                     product.buttonText = product.sizes.length > 0 ? "Choose a size" : "Add to cart";
                  })
 
                  const count = data.products.length;

@@ -75,7 +75,7 @@ class OrdersService
         products.forEach(item => {
             // show the price they paid, even if the product costs more or less now
             const product = { ...item.product, price: item.salesPrice };
-            cartService.buildItem({ product: product, quantity: item.quantity, lineTotal: item.lineTotal }, list);
+            cartService.buildItem({ product: product, size: item.size, quantity: item.quantity, lineTotal: item.lineTotal }, list);
         });
 
         cartService.addElement(list, "p", "order-address", `Sent to ${cartService.formatAddress(order)}`);

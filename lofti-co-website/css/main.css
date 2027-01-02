@@ -597,8 +597,20 @@ main { flex: 1; }
 .color, .description { color: var(--muted); }
 .description { margin-top: 2px; font-size: 0.9375rem; }
 
+/* the sizes, with a red line under the one that was picked */
+.sizes { display: flex; justify-content: space-between; max-width: 260px; margin-top: auto; padding-top: 8px; }
+.sizes:not(:has(button)) { display: none; }
+.sizes button { min-width: 24px; padding: 8px 0; border: 0; background: none; color: var(--muted); font-size: 0.9375rem; text-align: center; }
+.sizes button:hover { color: var(--black); }
+.sizes button::after { content: ""; display: block; width: 0; height: 2px; margin: 3px auto 0; background: var(--red); }
+.sizes [aria-pressed=true] { color: var(--black); font-weight: 600; }
+.sizes [aria-pressed=true]::after { width: 100%; }
+.sizes.is-missing button { color: var(--red-dark); font-weight: 600; }
+
 .add-button { margin-top: auto; }
+.sizes:has(button) + .add-button { margin-top: 0; }
 .product .btn { width: 100%; margin-top: 14px; }
+.sizes:has(button) + .add-button .btn { margin-top: 8px; }
 
 /* ---------- buttons ---------- */
 .btn
@@ -1065,5 +1077,6 @@ footer nav a:hover, .about-link:hover { text-decoration: underline; text-underli
 /* small phones, where some titles need two lines */
 @media (max-width: 375px)
 {
+    .sizes button { min-width: 18px; font-size: 0.8125rem; }
     #hero:has(#hero-controls:not(.hidden)) { min-height: 528px; }
 }
